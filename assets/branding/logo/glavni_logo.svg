@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400">
+    <defs>
+        <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="12" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    <rect x="0" y="0" width="1600" height="400" rx="48" fill="#0F172A"/>
+    <g transform="translate(40, 20) scale(0.35)">
+        <g stroke="#334155" stroke-width="6" fill="none" opacity="0.6">
+            <ellipse cx="512" cy="512" rx="400" ry="370" transform="rotate(-15 512 512)"/>
+            <ellipse cx="512" cy="512" rx="400" ry="370" transform="rotate(30 512 512)"/>
+            <ellipse cx="512" cy="512" rx="400" ry="370" transform="rotate(75 512 512)"/>
+        </g>
+        <g filter="url(#neon)">
+            
+            <line x1="250" y1="480" x2="250" y2="544" stroke="#10B981" stroke-width="32" stroke-linecap="round"/>
+            <line x1="330" y1="410" x2="330" y2="614" stroke="#10B981" stroke-width="32" stroke-linecap="round"/>
+            <line x1="410" y1="330" x2="410" y2="694" stroke="#10B981" stroke-width="32" stroke-linecap="round"/>
+            <line x1="490" y1="430" x2="490" y2="594" stroke="#10B981" stroke-width="32" stroke-linecap="round"/>
+            <path d="M 650 610 A 55 55 0 1 1 540 610 A 55 55 0 1 1 650 610 Z" fill="none" stroke="#10B981" stroke-width="32"/>
+            <path d="M 650 610 L 650 340 C 710 355 755 405 755 470" fill="none" stroke="#10B981" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+        
+        </g>
+    </g>
+    <text x="440" y="232" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="104" letter-spacing="8" fill="#F8FAFC">
+        SENNA MUSIC
+    </text>
+    <rect x="442" y="268" width="160" height="8" rx="4" fill="#10B981"/>
+</svg>
