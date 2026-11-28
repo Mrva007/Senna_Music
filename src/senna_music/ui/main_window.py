@@ -69,6 +69,7 @@ from senna_music.core.lyrics import LyricsProviderError, LyricsResult, fetch_lyr
 from senna_music.core.metadata import read_cover_art, update_track_metadata
 from senna_music.core.scanner import scan_library
 from senna_music.core.search import SearchResult, search_source
+from senna_music.resources import asset_path
 from senna_music.core.storage import (
     add_download_task,
     add_library_folder,
@@ -266,6 +267,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("Senna Music")
+        self.setWindowIcon(QIcon(str(asset_path("branding", "icons", "windows_app_icon.ico"))))
         self.resize(1280, 800)
         self.setMinimumSize(900, 600)
         self._nav_buttons: dict[str, QPushButton] = {}
@@ -329,8 +331,23 @@ class MainWindow(QMainWindow):
         side_layout.setContentsMargins(16, 22, 16, 16)
         side_layout.setSpacing(8)
 
-        brand = QLabel("SENNA MUSIC")
+        brand = QLabel()
         brand.setObjectName("brand")
+        logo_path = asset_path("branding", "logo", "glavni_logo.svg")
+        logo = QPixmap(str(logo_path)) if logo_path.is_file() else QPixmap()
+        if not logo.isNull():
+            brand.setPixmap(
+                logo.scaled(
+                    176,
+                    44,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
+            brand.setFixedHeight(44)
+            brand.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        else:
+            brand.setText("SENNA MUSIC")
         side_layout.addWidget(brand)
         side_layout.addSpacing(20)
 
