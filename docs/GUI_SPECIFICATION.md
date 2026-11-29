@@ -267,7 +267,7 @@ Clicking the compact player's cover artwork or track name does not open the expa
 The following must not be treated as accepted design decisions:
 
 - Exact dimensions of the shared left navigation, central workspace, and bottom player remain open.
-- Exact icon set, visual tokens, and detailed responsive breakpoints remain open; the modern minimalist direction, theme options/default, and general responsive behaviour are accepted.
+- Exact visual tokens and detailed responsive breakpoints remain open; Lucide Icons is the accepted icon family, while the modern minimalist direction, theme options/default, and general responsive behaviour are accepted.
 - Provider-specific playback presentation and states.
 - Remaining Local Music file-management behaviour beyond the accepted scanning, metadata-editing, and damaged-file handling rules. Folder selection includes an explicit **Confirm** action. The user adds folders manually; they are scanned recursively at startup and monitored in the background. Entries for moved/deleted files are removed from the library without touching disk files. Metadata editing is defined: title, artist, album, track number, year, and genre; explicit Save / Cancel; bulk editing; direct writing to the original file without automatic backup where supported. Damaged/unreadable files remain visible with a red error indicator beside the track name and offer Retry and Details. Details shows file name, file location, a user-friendly error message, and technical error detail when available.
 - Remaining playlist presentation and management details not yet specified.

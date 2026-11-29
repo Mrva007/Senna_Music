@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import keyring
-from PySide6.QtCore import Qt, QThread, QTimer, QUrl, Signal
+from PySide6.QtCore import QSize, Qt, QThread, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices, QIcon, QPalette, QPixmap, QTextCursor
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtWidgets import (
@@ -84,7 +84,7 @@ from senna_music.core.storage import (
     set_setting,
     update_download_task,
 )
-from senna_music.resources import asset_path
+from senna_music.resources import asset_path, lucide_icon
 
 PAGES = [
     ("Home", "Home"),
@@ -95,6 +95,11 @@ PAGES = [
     ("Search Sources", "Search Sources"),
     ("Settings", "Settings"),
 ]
+NAVIGATION_ICONS = {
+    "Home": "house", "Local Music": "library", "Playlists": "list-music",
+    "Favorites": "heart", "Download Queue": "download",
+    "Search Sources": "plug", "Settings": "settings",
+}
 MONITOR_INTERVAL_MS = 60_000
 KEYRING_SERVICE = "Senna Music"
 SEARCH_HISTORY_LIMIT = 20
@@ -354,6 +359,8 @@ class MainWindow(QMainWindow):
         for label, page_name in PAGES:
             button = QPushButton(label)
             button.setObjectName("navButton")
+            button.setIcon(lucide_icon(NAVIGATION_ICONS[page_name], "#c4c8d0"))
+            button.setIconSize(QSize(18, 18))
             button.setCursor(Qt.CursorShape.PointingHandCursor)
             button.setCheckable(True)
             button.clicked.connect(lambda checked=False, name=page_name: self._show_page(name))
@@ -835,18 +842,23 @@ class MainWindow(QMainWindow):
         self.player_track_label.setWordWrap(True)
         row.addWidget(self.player_track_label, 2)
 
-        self.player_favorite_button = QPushButton("♡")
-        self.player_favorite_button.setToolTip("Add or remove Favorite")
+        self.player_favorite_button = QPushButton()
+        self._set_player_button_icon(
+            self.player_favorite_button, "heart", "Add to Favorites", color="#9da3af"
+        )
         self.player_favorite_button.clicked.connect(self._toggle_current_favorite)
         row.addWidget(self.player_favorite_button)
 
-        previous_button = QPushButton("Previous")
+        previous_button = QPushButton()
+        self._set_player_button_icon(previous_button, "skip-back", "Previous track")
         previous_button.clicked.connect(self._previous_track)
         row.addWidget(previous_button)
-        self.play_button = QPushButton("Play")
+        self.play_button = QPushButton()
+        self._set_player_button_icon(self.play_button, "play", "Play")
         self.play_button.clicked.connect(self._toggle_playback)
         row.addWidget(self.play_button)
-        next_button = QPushButton("Next")
+        next_button = QPushButton()
+        self._set_player_button_icon(next_button, "skip-forward", "Next track")
         next_button.clicked.connect(self._next_track)
         row.addWidget(next_button)
 
@@ -862,6 +874,11 @@ class MainWindow(QMainWindow):
         self.duration_label.setObjectName("muted")
         row.addWidget(self.duration_label)
 
+        volume_icon = QLabel()
+        volume_icon.setPixmap(lucide_icon("volume-2", "#9da3af").pixmap(QSize(18, 18)))
+        volume_icon.setFixedSize(20, 20)
+        row.addWidget(volume_icon)
+
         self.volume_slider = QSlider(Qt.Orientation.Horizontal)
         self.volume_slider.setRange(0, 100)
         self.volume_slider.setValue(70)
@@ -872,16 +889,34 @@ class MainWindow(QMainWindow):
         self.volume_slider.setToolTip("Volume")
         row.addWidget(self.volume_slider)
 
-        expand_button = QPushButton("Expand")
-        expand_button.setToolTip("Open expanded player")
+        expand_button = QPushButton()
+        self._set_player_button_icon(expand_button, "maximize", "Open expanded player")
         expand_button.clicked.connect(self._open_expanded_player)
         row.addWidget(expand_button)
         return player
 
+    @staticmethod
+    def _set_player_button_icon(
+        button: QPushButton,
+        icon_name: str,
+        tooltip: str,
+        color: str = "#eceef2",
+        filled: bool = False,
+    ) -> None:
+        button.setObjectName("playerIconButton")
+        button.setIcon(lucide_icon(icon_name, color, filled=filled))
+        button.setIconSize(QSize(20, 20))
+        button.setFixedSize(40, 40)
+        button.setToolTip(tooltip)
+
     def _show_page(self, name: str) -> None:
         self.stack.setCurrentWidget(self._pages[name])
         for page_name, button in self._nav_buttons.items():
-            button.setChecked(page_name == name)
+            active = page_name == name
+            button.setChecked(active)
+            button.setIcon(lucide_icon(
+                NAVIGATION_ICONS[page_name], "#ffffff" if active else "#c4c8d0"
+            ))
 
 
     @staticmethod
@@ -1433,7 +1468,9 @@ class MainWindow(QMainWindow):
         if track is None:
             self.player_track_label.setText("Nothing playing")
             self.player_art_label.clear()
-            self.player_favorite_button.setText("♡")
+            self._set_player_button_icon(
+                self.player_favorite_button, "heart", "Add to Favorites", color="#9da3af"
+            )
             return
         self.player_track_label.setText(
             f"{track['title']}\\n{track['artist'] or 'Unknown artist'} · {track['album'] or 'Single'}"
@@ -1449,7 +1486,12 @@ class MainWindow(QMainWindow):
         else:
             self.player_art_label.clear()
         favorite_paths = {item["path"] for item in list_favorites()}
-        self.player_favorite_button.setText("♥" if track["path"] in favorite_paths else "♡")
+        is_favorite = track["path"] in favorite_paths
+        self._set_player_button_icon(
+            self.player_favorite_button, "heart",
+            "Remove from Favorites" if is_favorite else "Add to Favorites",
+            color="#f06b80" if is_favorite else "#9da3af", filled=is_favorite,
+        )
         if self._expanded_player_dialog is not None:
             self._update_expanded_track(track)
 
@@ -1795,8 +1837,11 @@ class MainWindow(QMainWindow):
 
 
     def _playback_state_changed(self, state: QMediaPlayer.PlaybackState) -> None:
-        self.play_button.setText(
-            "Pause" if state == QMediaPlayer.PlaybackState.PlayingState else "Play"
+        is_playing = state == QMediaPlayer.PlaybackState.PlayingState
+        self._set_player_button_icon(
+            self.play_button,
+            "pause" if is_playing else "play",
+            "Pause" if is_playing else "Play",
         )
 
     def _position_changed(self, position: int) -> None:
@@ -2592,6 +2637,8 @@ class MainWindow(QMainWindow):
         QPushButton#navButton { text-align: left; padding: 11px 13px; border: 0; border-radius: 7px; color: #c4c8d0; background: transparent; }
         QPushButton#navButton:hover { background: #222630; }
         QPushButton#navButton:checked { color: #ffffff; background: #292e39; border-left: 3px solid #76a7fa; }
+        QPushButton#playerIconButton { background: transparent; border: 0; border-radius: 7px; padding: 5px; }
+        QPushButton#playerIconButton:hover { background: #222630; }
         QPushButton { background: #303744; color: #ffffff; border: 1px solid #414957; border-radius: 7px; padding: 9px 14px; }
         QPushButton:hover { background: #3a4555; }
         QLineEdit, QListWidget, QTableWidget { background: #20232b; border: 1px solid #383d48; border-radius: 7px; padding: 7px; selection-background-color: #3b5f91; }
