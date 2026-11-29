@@ -1133,22 +1133,6 @@ class MainWindow(QMainWindow):
         if message.clickedButton() == open_button:
             QDesktopServices.openUrl(QUrl(result.url))
 
-    def _search(self) -> None:
-        query = self.search_input.text().strip()
-        if len(query) < 2:
-            self.search_status.setText("Enter at least 2 characters to search.")
-            return
-        enabled = [
-            source for source in ("youtube", "spotify", "soundcloud")
-            if get_setting(f"source_enabled:{source}", "false") == "true"
-        ]
-        if not enabled:
-            self.search_status.setText("No sources enabled. Open Search Sources to enable one.")
-            return
-        self.search_status.setText(
-            "Online source adapters are not connected in this build. Local Music is available."
-        )
-
     def _refresh_folders(self) -> None:
         if not hasattr(self, "folder_list"):
             return
