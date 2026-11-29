@@ -1,16 +1,19 @@
 # Senna Music — Project Status
 
-**Current milestone:** V1 feature integration complete; Windows end-to-end validation and test release  
+**Current milestone:** V1 feature integration and repeatable Windows test packaging complete; owner-side end-to-end validation  
 **Current version:** 0.1.0 (early development)  
 **Implementation:** Authorized by the owner on 2026-11-27  
 **Repository:** https://github.com/Mrva007/Senna_Music
 
 ## Current GitHub state
 
-- PRs #15–#32 are merged into `main`.
-- Latest completed change: PR #32, integrating Lucide icons into the remaining interface controls.
-- PR #32 Windows GitHub Actions CI completed successfully; pytest and Ruff passed.
-- No pull requests were open when this status was reviewed on 2026-11-29.
+- PRs #15–#35 are merged into `main`.
+- Latest completed change: PR #35, adding repeatable Windows x64 test packaging with PyInstaller.
+- PR #35 CI passed: all 38 pytest tests and Ruff checks passed.
+- PR #35 Windows Test Build passed: packaging completed, executable and branding assets were verified, and the ZIP artifact was uploaded.
+- The generated `SennaMusic-Windows-x64` artifact is available in GitHub Actions for 14 days (until 2026-12-13). It is a test artifact, not a signed installer.
+- FFmpeg remains an external dependency; it is not bundled.
+- Documentation follow-up PR #36 is in progress.
 - GitHub `main` is the source of truth. No unmerged implementation is considered complete.
 
 ## Implemented foundation and features
@@ -28,6 +31,7 @@
 - Branding assets integrated into the application, including the main SVG logo and Windows application icon.
 - Lucide Icons established and integrated across navigation, player, and interface controls.
 - Windows GitHub Actions CI runs pytest and Ruff for pull requests and pushes to `main`.
+- A separate Windows Test Build workflow packages the application as a PyInstaller one-folder distribution, verifies the executable and bundled branding assets, and uploads a ZIP artifact.
 
 ## Current milestone: validation and release readiness
 
@@ -38,14 +42,15 @@ The main V1 feature areas have been implemented, but this does not yet mean the 
 3. Test actual downloads, FFmpeg conversions, queue recovery, and duplicate handling end to end.
 4. Smoke-test local playback, metadata editing, playlists, Favorites, drag-and-drop, lyrics synchronization, and GUI behaviour on Windows.
 5. Finish any remaining accepted Settings, notification, keyboard-shortcut, and responsive-layout requirements.
-6. Select and implement repeatable Windows packaging, then produce a test build with run/install instructions.
+6. Run the generated Windows test build on the owner's computer, verify startup and core workflows, and prepare clear run/install instructions.
 
 ## Verification status
 
 - Automated CI is configured to run pytest and Ruff on Windows.
-- PR #32's final head passed the GitHub Actions CI workflow.
+- PR #35's final head passed both CI and the Windows Test Build workflow.
+- The Windows workflow created and uploaded the ZIP artifact; this confirms packaging in GitHub Actions, not runtime behaviour on the owner's specific computer.
 - Automated tests do not replace desktop smoke testing. Qt multimedia playback, provider authentication, real downloads, FFmpeg conversion, and the complete user workflow still require validation on the owner's Windows computer.
-- The application remains an early development build until the V1 test release has been built and tested.
+- The application remains an early development build until the generated package has been run and the V1 workflows have been tested on the owner's Windows computer.
 
 ## Deferred beyond V1
 
