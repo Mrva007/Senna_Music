@@ -1,4 +1,4 @@
-import senna_music.resources as resources
+from senna_music import resources
 from senna_music.resources import asset_path
 
 
