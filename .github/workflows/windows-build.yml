@@ -1,0 +1,62 @@
+name: Windows Test Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install application and build tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install .
+          pip install pyinstaller
+
+      - name: Run tests
+        run: |
+          pip install pytest ruff
+          pytest -q
+          ruff check .
+
+      - name: Build Windows application
+        run: pyinstaller --noconfirm --clean senna_music.spec
+
+      - name: Verify packaged executable and bundled assets
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/SennaMusic/SennaMusic.exe")) {
+            throw "Packaged SennaMusic.exe was not created."
+          }
+          $logo = Get-ChildItem "dist/SennaMusic" -Recurse -Filter "glavni_logo.svg" | Select-Object -First 1
+          $icon = Get-ChildItem "dist/SennaMusic" -Recurse -Filter "windows_app_icon.ico" | Select-Object -First 1
+          if (-not $logo) { throw "Bundled main logo was not found." }
+          if (-not $icon) { throw "Bundled Windows application icon was not found." }
+
+      - name: Create distributable archive
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/SennaMusic" -DestinationPath "dist/SennaMusic-Windows-x64.zip"
+
+      - name: Upload Windows test build
+        uses: actions/upload-artifact@v4
+        with:
+          name: SennaMusic-Windows-x64
+          path: dist/SennaMusic-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 14
