@@ -69,7 +69,6 @@ from senna_music.core.lyrics import LyricsProviderError, LyricsResult, fetch_lyr
 from senna_music.core.metadata import read_cover_art, update_track_metadata
 from senna_music.core.scanner import scan_library
 from senna_music.core.search import SearchResult, search_source
-from senna_music.resources import asset_path
 from senna_music.core.storage import (
     add_download_task,
     add_library_folder,
@@ -85,6 +84,7 @@ from senna_music.core.storage import (
     set_setting,
     update_download_task,
 )
+from senna_music.resources import asset_path
 
 PAGES = [
     ("Home", "Home"),

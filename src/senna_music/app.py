@@ -5,9 +5,8 @@ import sys
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from senna_music.resources import asset_path
-
 from senna_music.core.storage import initialize_database
+from senna_music.resources import asset_path
 from senna_music.ui.main_window import MainWindow
 
 
