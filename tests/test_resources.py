@@ -1,3 +1,4 @@
+import senna_music.resources as resources
 from senna_music.resources import asset_path
 
 
@@ -26,3 +27,12 @@ def test_lucide_control_icons_are_available():
     )
     for icon in icons:
         assert asset_path("ui", "controls", f"{icon}.svg").is_file()
+
+
+def test_asset_path_uses_pyinstaller_bundle_directory_when_frozen(tmp_path, monkeypatch):
+    monkeypatch.setattr(resources.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(resources.sys, "_MEIPASS", str(tmp_path), raising=False)
+
+    assert resources.asset_path("branding", "logo", "glavni_logo.svg") == (
+        tmp_path / "assets" / "branding" / "logo" / "glavni_logo.svg"
+    )
