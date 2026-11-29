@@ -2,6 +2,15 @@ name: Windows Test Build
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "assets/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "senna_music.spec"
+      - ".github/workflows/windows-build.yml"
   push:
     tags:
       - "v*"
@@ -26,11 +35,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install .
-          pip install pyinstaller
+          pip install pyinstaller pytest ruff
 
-      - name: Run tests
+      - name: Run tests and lint
         run: |
-          pip install pytest ruff
           pytest -q
           ruff check .
 
