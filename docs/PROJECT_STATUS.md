@@ -7,13 +7,12 @@
 
 ## Current GitHub state
 
-- PRs #15–#35 are merged into `main`.
+- PRs #15–#36 are merged into `main` (PR #36 updates project documentation).
 - Latest completed change: PR #35, adding repeatable Windows x64 test packaging with PyInstaller.
 - PR #35 CI passed: all 38 pytest tests and Ruff checks passed.
 - PR #35 Windows Test Build passed: packaging completed, executable and branding assets were verified, and the ZIP artifact was uploaded.
 - The generated `SennaMusic-Windows-x64` artifact is available in GitHub Actions for 14 days (until 2026-12-13). It is a test artifact, not a signed installer.
 - FFmpeg remains an external dependency; it is not bundled.
-- Documentation follow-up PR #36 is in progress.
 - GitHub `main` is the source of truth. No unmerged implementation is considered complete.
 
 ## Implemented foundation and features
