@@ -843,7 +843,9 @@ class MainWindow(QMainWindow):
         row.addWidget(self.player_track_label, 2)
 
         self.player_favorite_button = QPushButton()
-        self._set_player_button_icon(self.player_favorite_button, "heart", "Add to Favorites", color="#9da3af")
+        self._set_player_button_icon(
+            self.player_favorite_button, "heart", "Add to Favorites", color="#9da3af"
+        )
         self.player_favorite_button.clicked.connect(self._toggle_current_favorite)
         row.addWidget(self.player_favorite_button)
 
@@ -894,8 +896,13 @@ class MainWindow(QMainWindow):
         return player
 
     @staticmethod
-    def _set_player_button_icon(button: QPushButton, icon_name: str, tooltip: str,
-                                color: str = "#eceef2", filled: bool = False) -> None:
+    def _set_player_button_icon(
+        button: QPushButton,
+        icon_name: str,
+        tooltip: str,
+        color: str = "#eceef2",
+        filled: bool = False,
+    ) -> None:
         button.setObjectName("playerIconButton")
         button.setIcon(lucide_icon(icon_name, color, filled=filled))
         button.setIconSize(QSize(20, 20))
@@ -1461,8 +1468,9 @@ class MainWindow(QMainWindow):
         if track is None:
             self.player_track_label.setText("Nothing playing")
             self.player_art_label.clear()
-            self._set_player_button_icon(self.player_favorite_button, "heart",
-                                          "Add to Favorites", color="#9da3af")
+            self._set_player_button_icon(
+                self.player_favorite_button, "heart", "Add to Favorites", color="#9da3af"
+            )
             return
         self.player_track_label.setText(
             f"{track['title']}\\n{track['artist'] or 'Unknown artist'} · {track['album'] or 'Single'}"
@@ -1830,8 +1838,11 @@ class MainWindow(QMainWindow):
 
     def _playback_state_changed(self, state: QMediaPlayer.PlaybackState) -> None:
         is_playing = state == QMediaPlayer.PlaybackState.PlayingState
-        self._set_player_button_icon(self.play_button, "pause" if is_playing else "play",
-                                     "Pause" if is_playing else "Play")
+        self._set_player_button_icon(
+            self.play_button,
+            "pause" if is_playing else "play",
+            "Pause" if is_playing else "Play",
+        )
 
     def _position_changed(self, position: int) -> None:
         if not self._slider_is_pressed:
