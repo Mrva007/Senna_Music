@@ -16,15 +16,20 @@ def asset_path(*parts: str) -> Path:
 
 def lucide_icon(name: str, color: str = "#c4c8d0", *, filled: bool = False) -> QIcon:
     """Render a bundled Lucide SVG as a colorized Qt icon."""
-    path = asset_path("ui", "icons", f"{name}.svg")
+    path = asset_path("ui", "navigation", f"{name}.svg")
+    if not path.is_file():
+        path = asset_path("ui", "player", f"{name}.svg")
     if not path.is_file():
         return QIcon()
+
     svg = path.read_text(encoding="utf-8").replace("currentColor", color)
     if filled:
         svg = svg.replace('fill="none"', f'fill="{color}"', 1)
+
     renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
     if not renderer.isValid():
         return QIcon()
+
     pixmap = QPixmap(48, 48)
     pixmap.fill(Qt.GlobalColor.transparent)
     painter = QPainter(pixmap)
