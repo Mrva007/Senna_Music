@@ -242,6 +242,7 @@ Clicking the compact player's cover artwork or track name does not open the expa
 ### Visual design system
 
 - Navigation icons use outline styling for normal items and filled styling for active items.
+- Icon set: **Lucide Icons** is the standard icon family across navigation, the music player, and interface controls. Use a consistent Lucide outline style; active navigation states use the corresponding filled variant where one is available.
 - Use one consistent icon style throughout the application.
 - Typography uses a modern, neutral sans-serif font, with a standard text size of 14–15 px and a clear hierarchy of heading/content sizes and weights.
 - Use standard, balanced spacing.
