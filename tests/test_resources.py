@@ -22,7 +22,7 @@ def test_lucide_control_icons_are_available():
     icons = (
         "search", "trash-2", "folder-plus", "refresh-cw", "filter-x", "folder-minus",
         "play", "pause", "x-circle", "rotate-ccw", "save", "list-plus", "pencil",
-        "plus", "heart", "folder-open", "scroll-text", "shuffle",
+        "plus", "heart-plus", "heart-minus", "folder-open", "scroll-text", "shuffle",
     )
     for icon in icons:
         assert asset_path("ui", "controls", f"{icon}.svg").is_file()
