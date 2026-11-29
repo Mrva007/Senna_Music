@@ -12,6 +12,8 @@ on:
       - "senna_music.spec"
       - ".github/workflows/windows-build.yml"
   push:
+    branches:
+      - "build/windows-test-package"
     tags:
       - "v*"
 
