@@ -84,6 +84,7 @@ from senna_music.core.storage import (
     set_setting,
     update_download_task,
 )
+from senna_music.resources import asset_path
 
 PAGES = [
     ("Home", "Home"),
@@ -266,6 +267,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("Senna Music")
+        self.setWindowIcon(QIcon(str(asset_path("branding", "icons", "windows_app_icon.ico"))))
         self.resize(1280, 800)
         self.setMinimumSize(900, 600)
         self._nav_buttons: dict[str, QPushButton] = {}
@@ -329,8 +331,23 @@ class MainWindow(QMainWindow):
         side_layout.setContentsMargins(16, 22, 16, 16)
         side_layout.setSpacing(8)
 
-        brand = QLabel("SENNA MUSIC")
+        brand = QLabel()
         brand.setObjectName("brand")
+        logo_path = asset_path("branding", "logo", "glavni_logo.svg")
+        logo = QPixmap(str(logo_path)) if logo_path.is_file() else QPixmap()
+        if not logo.isNull():
+            brand.setPixmap(
+                logo.scaled(
+                    176,
+                    44,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
+            brand.setFixedHeight(44)
+            brand.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        else:
+            brand.setText("SENNA MUSIC")
         side_layout.addWidget(brand)
         side_layout.addSpacing(20)
 
