@@ -61,8 +61,9 @@ The roadmap tracks implementation work, not a second copy of the decision log. A
 - [ ] Complete visual review and responsive checks against the accepted GUI specification.
 
 ### 7. First Windows test release
-- [ ] Choose and implement a repeatable Windows packaging method.
-- [ ] Produce a test build and installation/run instructions.
+- [x] Implement repeatable Windows x64 packaging with PyInstaller (PR #35).
+- [x] Build the Windows test ZIP in GitHub Actions and verify the executable and bundled branding assets (PR #35).
+- [ ] Run the test build on the owner's Windows computer and write the final run/install instructions.
 - [ ] Test the complete first-version workflow on the owner's Windows computer.
 - [ ] Fix issues found during the end-to-end test cycle.
 - [ ] Update project status and mark V1 release readiness only after the test build is validated.

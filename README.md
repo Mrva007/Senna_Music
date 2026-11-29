@@ -6,7 +6,7 @@ The application is music-only. Video playback is out of scope.
 
 ## Current build
 
-**Version:** 0.1.0 — V1 feature integration is implemented; Windows end-to-end validation and packaging remain.
+**Version:** 0.1.0 — V1 feature integration and repeatable Windows test packaging are implemented; owner-side end-to-end validation remains.
 
 ### Local music library
 - Recursively scan and index MP3, M4A, FLAC, WAV, and OGG files.
@@ -37,9 +37,13 @@ The application is music-only. Video playback is out of scope.
 - Restore the last track, playback position, and queue on next launch.
 - Fetch synchronized lyrics when available, with plain-lyrics fallback and language selection.
 
-### Branding and interface
+### Branding, interface, and Windows test packaging
 - Bundled application branding and Windows application icon.
 - Lucide Icons used consistently across navigation, player, and interface controls.
+- Repeatable Windows x64 one-folder packaging using PyInstaller.
+- GitHub Actions validates tests/lint, builds the executable, verifies bundled branding assets, and uploads a ZIP test artifact.
+
+The generated ZIP is a CI test artifact, not a signed installer or a validated end-user release. FFmpeg remains an external dependency.
 
 ## Validation still required
 
@@ -48,7 +52,7 @@ The application is under active V1 development and is not yet a release build. T
 - Test real downloads and FFmpeg conversions from each supported source.
 - Smoke-test local playback, queue recovery, lyrics synchronization, and complete GUI workflows on Windows.
 - Finish remaining accepted Settings, notification, keyboard-shortcut, and responsive-layout checks.
-- Add repeatable Windows packaging and publish a test build with run/install instructions.
+- Run the packaged application on the owner's Windows computer and complete end-to-end smoke testing.
 
 ## Technology baseline
 
