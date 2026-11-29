@@ -1,17 +1,24 @@
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import QByteArray, Qt
 from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
-_ASSET_ROOT = Path(__file__).resolve().parents[2] / "assets"
+
+def _asset_root() -> Path:
+    """Return the asset directory for source runs and frozen Windows builds."""
+    bundle_directory = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and bundle_directory:
+        return Path(bundle_directory) / "assets"
+    return Path(__file__).resolve().parents[2] / "assets"
 
 
 def asset_path(*parts: str) -> Path:
-    """Return a path to a repository-level application asset."""
-    return _ASSET_ROOT.joinpath(*parts)
+    """Return a path to a repository-level or bundled application asset."""
+    return _asset_root().joinpath(*parts)
 
 
 def lucide_icon(name: str, color: str = "#c4c8d0", *, filled: bool = False) -> QIcon:
