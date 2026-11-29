@@ -10,48 +10,62 @@ The roadmap tracks implementation work, not a second copy of the decision log. A
 - [x] Add the agreed navigation destinations and bottom player area.
 - [x] Add SQLite persistence for settings and registered music folders.
 - [x] Add Windows CI for tests and linting.
-- [x] Merge the desktop foundation PR #15.
-- [x] Verify the desktop foundation and correct its Ruff findings in PR #16.
+- [x] Merge the desktop foundation PR #15 and complete the initial repository foundation.
 
 ### 2. Local Music
 - [x] Add and persist music folders.
 - [x] Recursively scan supported audio formats and populate the library.
 - [x] Read and display track metadata and damaged-file states.
-- [x] Start a library scan automatically on application launch.
-- [x] Periodically rescan registered folders in a background thread while the app runs.
+- [x] Start a library scan automatically on application launch and periodically rescan registered folders in the background.
 - [x] Play local tracks with Play/Pause, Previous/Next, seeking, and volume.
 - [x] Show track details and scan errors from the track context menu.
 - [x] Use the folder picker's explicit Confirm action when registering a folder.
-- [ ] Add cover-art thumbnails and complete accepted row/context actions.
-- [ ] Add metadata editing with explicit Save/Cancel and bulk-edit support.
-- [ ] Implement compact/expanded player layout and persistent playback queue/state.
+- [x] Add embedded cover-art reading and thumbnails where supported.
+- [x] Add metadata editing with explicit Save/Cancel and bulk-edit support.
+- [x] Add Local Music views for All Tracks, Artists, Albums, and Folders.
+- [x] Implement accepted track actions and safe playlist/Favorites membership operations.
 
 ### 3. Integrated search and source sessions
-- [ ] Implement the shared search result model and source adapter contract.
-- [ ] Implement YouTube search and URL handoff.
-- [ ] Implement Spotify track lookup and matching-source resolution.
-- [ ] Implement SoundCloud search and URL handoff.
-- [ ] Add source enable/disable settings and authenticated session/cookie configuration where required.
-- [ ] Preserve accepted streaming-results, error, filter, sorting, history, and alternative-selection behaviour.
+- [x] Implement the shared normalized search result model and source adapter contract.
+- [x] Implement YouTube search and URL handoff.
+- [x] Implement Spotify metadata lookup and matching-source resolution through spotDL; Spotify protected audio streams are not extracted.
+- [x] Implement SoundCloud search and URL handoff.
+- [x] Add the unified Home search interface, Local Music search, source filters, result details, source status rows, and recent-search history.
+- [x] Add persistent source enable/disable settings and Spotify application-credential storage through the operating-system credential store.
+- [ ] Validate provider authentication/session handling where required; never store user passwords in plaintext.
+- [ ] Validate Spotify matching and the accepted manual Find Alternative workflow against real provider results.
+- [ ] Verify provider-specific reliability, rate limits, source restrictions, and URL handoff on Windows.
 
 ### 4. Downloads
-- [ ] Integrate yt-dlp and FFmpeg for supported URLs.
-- [ ] Implement the unified Download Queue and progress reporting.
-- [ ] Implement pause/resume, retry, cancellation, and restart persistence.
-- [ ] Apply destination, format, quality, duplicate, and Artist/Album/Track organization rules.
-- [ ] Verify each source adapter independently.
+- [x] Integrate yt-dlp and FFmpeg post-processing for supported source URLs and output formats.
+- [x] Implement the persistent unified Download Queue and progress reporting.
+- [x] Implement background queue processing, pause/resume, retry, cancellation, and restart recovery.
+- [x] Apply destination, format, default quality setting, duplicate protection, and Artist/Album/Track organization.
+- [ ] Validate real downloads and FFmpeg conversions from each supported source on the owner's Windows computer.
+- [ ] Confirm the available quality/bitrate levels and source-specific limitations.
 
-### 5. Library experience
-- [ ] Implement playlists and Favorites with the accepted ordering and safe-removal rules.
-- [ ] Implement track context menus, bulk actions, and track details.
-- [ ] Complete expanded player, playback queue, lyrics fallback, and saved playback state.
-- [ ] Complete settings, notifications, keyboard shortcuts, and responsive layouts.
+### 5. Library, collections, and player
+- [x] Implement playlists and Favorites with persistent storage and safe-removal rules.
+- [x] Implement collection creation, rename/delete, track assignment, and accepted context actions.
+- [x] Add persistent drag-and-drop ordering for playlists, Favorites, and Favorites collections.
+- [x] Implement the compact and expanded player, playback queue, and saved playback state.
+- [x] Add synchronized lyrics with plain-lyrics fallback, language selection, and manual follow/scroll control.
+- [ ] Complete and verify any remaining accepted Settings, notification, keyboard-shortcut, and responsive-layout requirements.
+- [ ] Smoke-test all library and player workflows on Windows, including Qt multimedia playback and restored playback state.
 
-### 6. First Windows test release
-- [ ] Add repeatable Windows packaging.
+### 6. Branding and visual system
+- [x] Add the agreed branding and UI asset directory structure.
+- [x] Integrate the main SVG logo and Windows application icon.
+- [x] Record Lucide Icons as the standard icon family.
+- [x] Integrate Lucide icons into navigation, compact/expanded player controls, and remaining interface action buttons.
+- [ ] Complete visual review and responsive checks against the accepted GUI specification.
+
+### 7. First Windows test release
+- [ ] Choose and implement a repeatable Windows packaging method.
 - [ ] Produce a test build and installation/run instructions.
 - [ ] Test the complete first-version workflow on the owner's Windows computer.
-- [ ] Fix issues found in the test cycle.
+- [ ] Fix issues found during the end-to-end test cycle.
+- [ ] Update project status and mark V1 release readiness only after the test build is validated.
 
 ## Later milestones
 
@@ -59,8 +73,8 @@ The roadmap tracks implementation work, not a second copy of the decision log. A
 - Torrent adapter for lawful content.
 - AI-agent integration.
 - Backup/recovery and automatic updates.
-- Additional polish and optional features.
+- Advanced lyrics translation and optional visual polish.
 
 ## Definition of done
 
-A task is complete when its acceptance criteria are met, relevant tests pass, documentation reflects the implementation, and the PR records the verification evidence.
+A task is complete when its acceptance criteria are met, relevant tests pass, documentation reflects the implementation, and the PR records the verification evidence. A feature that passes automated CI may still require a Windows desktop smoke test before it is considered validated.
