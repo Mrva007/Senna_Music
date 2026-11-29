@@ -20,6 +20,8 @@ def lucide_icon(name: str, color: str = "#c4c8d0", *, filled: bool = False) -> Q
     if not path.is_file():
         path = asset_path("ui", "player", f"{name}.svg")
     if not path.is_file():
+        path = asset_path("ui", "controls", f"{name}.svg")
+    if not path.is_file():
         return QIcon()
 
     svg = path.read_text(encoding="utf-8").replace("currentColor", color)

@@ -406,6 +406,7 @@ class MainWindow(QMainWindow):
             self.search_input.setMinimumHeight(44)
             self.search_input.returnPressed.connect(self._search)
             self.search_button = QPushButton("Search")
+            self._set_action_button_icon(self.search_button, "search")
             self.search_button.setMinimumHeight(44)
             self.search_button.clicked.connect(self._search)
             search_row.addWidget(self.search_input, 1)
@@ -419,6 +420,7 @@ class MainWindow(QMainWindow):
             self.search_history_combo.activated.connect(self._select_search_history)
             history_row.addWidget(self.search_history_combo, 1)
             clear_history_button = QPushButton("Clear History")
+            self._set_action_button_icon(clear_history_button, "trash-2")
             clear_history_button.clicked.connect(self._clear_search_history)
             history_row.addWidget(clear_history_button)
             layout.addLayout(history_row)
@@ -483,9 +485,11 @@ class MainWindow(QMainWindow):
             layout.addWidget(intro)
             actions = QHBoxLayout()
             add_button = QPushButton("Add Music Folder")
+            self._set_action_button_icon(add_button, "folder-plus")
             add_button.clicked.connect(self._add_folder)
             actions.addWidget(add_button)
             self.scan_button = QPushButton("Scan Library")
+            self._set_action_button_icon(self.scan_button, "refresh-cw")
             self.scan_button.clicked.connect(self._start_scan)
             actions.addWidget(self.scan_button)
             actions.addStretch(1)
@@ -501,6 +505,7 @@ class MainWindow(QMainWindow):
             self.local_filter_label.setObjectName("muted")
             view_row.addWidget(self.local_filter_label, 1)
             clear_filter_button = QPushButton("Clear Filter")
+            self._set_action_button_icon(clear_filter_button, "filter-x")
             clear_filter_button.clicked.connect(self._clear_local_filter)
             view_row.addWidget(clear_filter_button)
             layout.addLayout(view_row)
@@ -535,6 +540,7 @@ class MainWindow(QMainWindow):
             layout.addWidget(self.track_table, 1)
 
             remove_button = QPushButton("Remove Selected Folder")
+            self._set_action_button_icon(remove_button, "folder-minus")
             remove_button.clicked.connect(self._remove_folder)
             layout.addWidget(remove_button, 0, Qt.AlignmentFlag.AlignLeft)
             self._refresh_folders()
@@ -544,16 +550,17 @@ class MainWindow(QMainWindow):
         elif name == "Download Queue":
             actions = QHBoxLayout()
             controls = (
-                ("Start Queue", self._start_download_queue),
-                ("Pause", self._pause_download_queue),
-                ("Resume", self._resume_download_queue),
-                ("Cancel Current", self._cancel_current_download),
-                ("Retry Selected", self._retry_selected_downloads),
-                ("Remove Selected", self._remove_selected_downloads),
-                ("Clear Finished", self._clear_finished_downloads),
+                ("Start Queue", "play", self._start_download_queue),
+                ("Pause", "pause", self._pause_download_queue),
+                ("Resume", "play", self._resume_download_queue),
+                ("Cancel Current", "x-circle", self._cancel_current_download),
+                ("Retry Selected", "rotate-ccw", self._retry_selected_downloads),
+                ("Remove Selected", "trash-2", self._remove_selected_downloads),
+                ("Clear Finished", "trash-2", self._clear_finished_downloads),
             )
-            for label, callback in controls:
+            for label, icon_name, callback in controls:
                 button = QPushButton(label)
+                self._set_action_button_icon(button, icon_name)
                 button.clicked.connect(callback)
                 actions.addWidget(button)
             layout.addLayout(actions)
@@ -617,6 +624,7 @@ class MainWindow(QMainWindow):
             self.spotify_client_secret_input.setEchoMode(QLineEdit.EchoMode.Password)
             layout.addWidget(self.spotify_client_secret_input)
             save_credentials = QPushButton("Save Spotify Credentials")
+            self._set_action_button_icon(save_credentials, "save")
             save_credentials.clicked.connect(self._save_spotify_credentials)
             layout.addWidget(save_credentials)
             credentials_help = QLabel(
@@ -632,13 +640,14 @@ class MainWindow(QMainWindow):
 
         elif name == "Playlists":
             actions = QHBoxLayout()
-            for label, callback in (
-                ("New Playlist", self._create_playlist),
-                ("Rename", self._rename_playlist),
-                ("Delete", self._delete_playlist),
-                ("Add Tracks", self._add_tracks_to_playlist),
+            for label, icon_name, callback in (
+                ("New Playlist", "list-plus", self._create_playlist),
+                ("Rename", "pencil", self._rename_playlist),
+                ("Delete", "trash-2", self._delete_playlist),
+                ("Add Tracks", "plus", self._add_tracks_to_playlist),
             ):
                 button = QPushButton(label)
+                self._set_action_button_icon(button, icon_name)
                 button.clicked.connect(callback)
                 actions.addWidget(button)
             actions.addStretch(1)
@@ -681,8 +690,10 @@ class MainWindow(QMainWindow):
         elif name == "Favorites":
             favorites_actions = QHBoxLayout()
             add_favorite_button = QPushButton("Add Tracks")
+            self._set_action_button_icon(add_favorite_button, "heart")
             add_favorite_button.clicked.connect(self._add_tracks_to_favorites)
             remove_favorite_button = QPushButton("Remove Selected")
+            self._set_action_button_icon(remove_favorite_button, "heart")
             remove_favorite_button.clicked.connect(self._remove_selected_favorites)
             favorites_actions.addWidget(add_favorite_button)
             favorites_actions.addWidget(remove_favorite_button)
@@ -707,13 +718,14 @@ class MainWindow(QMainWindow):
             self.favorites_table.cellDoubleClicked.connect(self._play_favorite_track)
             layout.addWidget(self.favorites_table, 2)
             collection_actions = QHBoxLayout()
-            for label, callback in (
-                ("New Collection", self._create_favorite_collection),
-                ("Rename", self._rename_favorite_collection),
-                ("Delete", self._delete_favorite_collection),
-                ("Add Tracks", self._add_tracks_to_favorite_collection),
+            for label, icon_name, callback in (
+                ("New Collection", "folder-plus", self._create_favorite_collection),
+                ("Rename", "pencil", self._rename_favorite_collection),
+                ("Delete", "trash-2", self._delete_favorite_collection),
+                ("Add Tracks", "list-plus", self._add_tracks_to_favorite_collection),
             ):
                 button = QPushButton(label)
+                self._set_action_button_icon(button, icon_name)
                 button.clicked.connect(callback)
                 collection_actions.addWidget(button)
             collection_actions.addStretch(1)
@@ -764,6 +776,7 @@ class MainWindow(QMainWindow):
             self.download_folder_input.setPlaceholderText("Choose where downloaded music is stored")
             destination_row.addWidget(self.download_folder_input, 1)
             browse_destination = QPushButton("Browse")
+            self._set_action_button_icon(browse_destination, "folder-open")
             browse_destination.clicked.connect(self._select_download_folder)
             destination_row.addWidget(browse_destination)
             layout.addLayout(destination_row)
@@ -800,6 +813,7 @@ class MainWindow(QMainWindow):
             )
             ffmpeg_row.addWidget(self.ffmpeg_path_input, 1)
             browse_ffmpeg = QPushButton("Browse")
+            self._set_action_button_icon(browse_ffmpeg, "folder-open")
             browse_ffmpeg.clicked.connect(self._select_ffmpeg)
             ffmpeg_row.addWidget(browse_ffmpeg)
             layout.addLayout(ffmpeg_row)
@@ -812,6 +826,7 @@ class MainWindow(QMainWindow):
             ffmpeg_status.setWordWrap(True)
             layout.addWidget(ffmpeg_status)
             save_settings = QPushButton("Save Settings")
+            self._set_action_button_icon(save_settings, "save")
             save_settings.clicked.connect(self._save_download_settings)
             layout.addWidget(save_settings)
             layout.addStretch(1)
@@ -894,6 +909,12 @@ class MainWindow(QMainWindow):
         expand_button.clicked.connect(self._open_expanded_player)
         row.addWidget(expand_button)
         return player
+
+    @staticmethod
+    def _set_action_button_icon(button: QPushButton, icon_name: str) -> None:
+        """Add a Lucide icon while preserving the button label and layout."""
+        button.setIcon(lucide_icon(icon_name, "#c4c8d0"))
+        button.setIconSize(QSize(16, 16))
 
     @staticmethod
     def _set_player_button_icon(
@@ -1524,11 +1545,14 @@ class MainWindow(QMainWindow):
             self.expanded_title_label.setWordWrap(True)
             left.addWidget(self.expanded_title_label)
             controls = QHBoxLayout()
-            previous = QPushButton("Previous")
+            previous = QPushButton()
+            self._set_player_button_icon(previous, "skip-back", "Previous track")
             previous.clicked.connect(self._previous_track)
-            play = QPushButton("Play/Pause")
+            play = QPushButton()
+            self._set_player_button_icon(play, "play", "Play or pause")
             play.clicked.connect(self._toggle_playback)
-            next_button = QPushButton("Next")
+            next_button = QPushButton()
+            self._set_player_button_icon(next_button, "skip-forward", "Next track")
             next_button.clicked.connect(self._next_track)
             controls.addWidget(previous)
             controls.addWidget(play)
@@ -1547,6 +1571,7 @@ class MainWindow(QMainWindow):
             self.lyrics_follow_button.setToolTip(
                 "Follow the current lyric line; turn off to scroll manually"
             )
+            self._set_action_button_icon(self.lyrics_follow_button, "scroll-text")
             lyrics_header.addWidget(self.lyrics_follow_button)
             self.lyrics_language_combo = QComboBox()
             self.lyrics_language_combo.addItems([
@@ -1575,6 +1600,7 @@ class MainWindow(QMainWindow):
             queue_controls = QHBoxLayout()
             self.shuffle_button = QPushButton("Shuffle")
             self.shuffle_button.setCheckable(True)
+            self._set_action_button_icon(self.shuffle_button, "shuffle")
             self.shuffle_button.toggled.connect(self._set_shuffle)
             self.repeat_combo = QComboBox()
             self.repeat_combo.addItems(["off", "all", "one"])
