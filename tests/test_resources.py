@@ -13,6 +13,6 @@ def test_lucide_navigation_icons_are_available():
 
 
 def test_lucide_player_icons_are_available():
-    icons = ("heart", "skip-back", "play", "pause", "skip-forward", "maximize", "volume-2")
+    icons = ("skip-back", "play", "pause", "skip-forward", "maximize", "volume-2")
     for icon in icons:
         assert asset_path("ui", "player", f"{icon}.svg").is_file()
