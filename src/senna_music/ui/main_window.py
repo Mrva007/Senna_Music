@@ -1091,7 +1091,7 @@ class MainWindow(QMainWindow):
         source = result.source if isinstance(result, SearchResult) else result.get("source", "")
         self.search_results_table.setItem(row, 3, QTableWidgetItem(str(source or "")))
 
-        download_button = QPushButton("Download" if can_download else "Unavailable")
+        download_button = QPushButton("Download")
         download_button.setEnabled(can_download)
         download_button.setFixedWidth(download_button.sizeHint().width())
         if can_download:
@@ -1100,11 +1100,11 @@ class MainWindow(QMainWindow):
                     self._enqueue_search_results([search_result])
             )
         elif isinstance(payload, dict) and payload.get("local_track"):
-            download_button.setText("Local")
+            
         self.search_results_table.setCellWidget(row, 4, download_button)
 
         self.search_results_table.setSortingEnabled(True)
-        self._apply_search_filter(self.search_filter.currentText())
+        
 
     def _on_source_results(self, _source: str, results: list[SearchResult]) -> None:
         for result in results:
@@ -1126,7 +1126,7 @@ class MainWindow(QMainWindow):
             self.search_status.setText("No results found.")
         else:
             self.search_status.setText("Search complete.")
-        self._apply_search_filter(self.search_filter.currentText())
+        
 
     def _apply_search_filter(self, source: str) -> None:
         if not hasattr(self, "search_results_table"):
