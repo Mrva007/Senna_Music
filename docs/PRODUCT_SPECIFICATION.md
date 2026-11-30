@@ -58,9 +58,9 @@ Accepted left-navigation order:
 
 There is no separate Search navigation item; search is available from Home.
 
-## 5. Home and global search
+## 5. Download and global search
 
-Home places the shared search at the top, followed by Recently Played, Playlists, and Local Music sections stacked vertically. Sections with no data are hidden.
+The Download page combines shared Search, Search Results, and Download Queue in one workspace. Search appears above Results with a draggable horizontal splitter; the Search area receives more space by default. Home remains a placeholder reserved for future functionality.
 
 Search starts with the Search button (Enter also submits), requires at least two characters, and can be cleared with the X control or keyboard. Matching trims extra spaces, is case-insensitive, tolerates spelling mistakes, supports partial track/artist/album names and combined artist + track queries, and supports both diacritic-sensitive and insensitive matching. Keep the last 20 queries in a dropdown below the search field; history can be cleared immediately. Repeating a query always starts a fresh search.
 
