@@ -17,14 +17,13 @@ class DownloadCancelled(RuntimeError):
 
 def _safe_component(value: str, fallback: str) -> str:
     # Keep readable spaces instead of yt-dlp's restricted underscore format.
-    cleaned = re.sub(r"""[<>:"/\\\\|?*\\x00-\\x1f]""", " ", value.replace("_", " "))
-    cleaned = re.sub(r"\\s+", " ", cleaned).strip(" .")
+    cleaned = re.sub(r'[<>:"/\\|?*\x00-\x1f]', " ", value.replace("_", " "))
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" .")
     if not cleaned or cleaned in {".", ".."}:
         return fallback
-    if re.match(r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\.|$)", cleaned, re.IGNORECASE):
+    if re.match(r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)", cleaned, re.IGNORECASE):
         cleaned = f"file {cleaned}"
     return cleaned
-
 
 def build_target_path(task: dict[str, Any], destination: str | Path, extension: str) -> Path:
     root = Path(destination).expanduser().resolve()
