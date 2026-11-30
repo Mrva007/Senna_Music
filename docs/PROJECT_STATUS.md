@@ -7,11 +7,11 @@
 
 ## Current GitHub state
 
-- PRs #15–#41 are merged into `main` (PR #40 records the Senna Media Player direction; PR #41 implements the latest GUI corrections).
-- Latest code change: PR #41 — Download workspace, Home placeholder, Local Music folder dialog, search-result layout, and separated player metadata.
-- PR #41 CI passed: pytest and Ruff checks completed successfully.
-- PR #41 Windows Test Build passed: PyInstaller packaging, executable/branding verification, ZIP creation, and artifact upload all completed successfully.
-- The `SennaMusic-Windows-x64` test artifact from PR #41 is available in GitHub Actions until 2026-12-14. It is not a signed installer or a validated end-user release.
+- PRs #15–#42 are merged into `main`; PR #43 contains the latest Download workspace corrections.
+- Latest code change: PR #43 — simplified Download workspace, Source column, results/queue splitter, and default download destination.
+- PR #43 CI status is pending.
+- PR #43 Windows Test Build status is pending.
+- The PR #41 Windows test artifact remains a test build, not a signed installer or a validated end-user release.
 - FFmpeg remains an external dependency; it is not bundled.
 - GitHub `main` is the source of truth. No unmerged implementation is considered complete.
 

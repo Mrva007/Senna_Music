@@ -20,8 +20,8 @@ The existing repository (`Senna_Music`) and internal Python package (`senna_musi
 ### Integrated search
 - Search Local Music, YouTube, Spotify metadata, and SoundCloud from the Download workspace.
 - Use source-specific adapters and a unified results interface.
-- Enable or disable online sources and filter results by source.
-- View result details, source links, and recent search history.
+- Enable or disable online sources and view the source for each result.
+- View result details and source links.
 - Spotify track metadata can be matched to audio on another supported source. Senna Music does **not** extract Spotify's protected audio stream.
 
 ### Downloads
