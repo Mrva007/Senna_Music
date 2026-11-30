@@ -207,3 +207,6 @@ This log records owner-approved product decisions. Proposals and unresolved ques
 - Do not revise an accepted decision without explicit owner approval.
 - When a decision changes, preserve the history: mark the old decision as superseded and record the replacement with context.
 - Update the relevant specification and project status in the same small PR.
+
+
+| D-181 | Downloaded audio filenames and Artist/Album folder names must remain human-readable: replace underscores with spaces, collapse repeated whitespace, and replace filesystem-invalid characters safely. Preserve the file extension and the existing Artist / Album / Track folder hierarchy. | Accepted |
