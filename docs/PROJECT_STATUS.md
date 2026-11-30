@@ -18,7 +18,7 @@
 ## Implemented foundation and features
 
 - Music-first, local-first Windows desktop application built with PySide6; Video is planned as a later expansion of the same application.
-- Left navigation, central workspace, Home search, separate Local Music page, and bottom compact player.
+- Left navigation, central workspace, reserved Home page, combined Download search/results/queue workspace, separate Local Music page, and bottom compact player.
 - SQLite persistence for settings, registered music folders, library tracks, playlists, Favorites, playback queue, and downloads.
 - Recursive local library scanning, background rescanning, metadata reading/editing, embedded artwork, and damaged-file reporting.
 - Local playback, seeking, volume, compact and expanded player, persistent playback queue and playback state.
@@ -34,12 +34,8 @@
 
 ## Next owner-confirmed GUI work
 
-1. Keep Home in navigation; it may remain empty/inactive until its future purpose is defined.
-2. Move Download Queue inside Download and remove it as a separate navigation destination.
-3. Keep Home as a placeholder; place online Search, Results, and Download Queue together in Download, with a draggable horizontal splitter and more default space for Search.
-4. Move Local Music folder management into a separate dialog opened by a compact **Manage Music Folders** button; maximize track-list space.
-5. Correct search results to Artist, Track, compact Duration, and a Download action at the end of each result; display Artist and Track distinctly in both player views.
-6. After these GUI corrections, review the existing `senna_music/core` structure before the Music feature set is complete, making only necessary preparations for future Video.
+1. Move Local Music folder management into a separate dialog opened by a compact **Manage Music Folders** button; maximize track-list space.
+2. Review the existing `senna_music/core` structure before the Music feature set is complete, making only necessary preparations for future Video.
 
 ## Current milestone: validation and release readiness
 
