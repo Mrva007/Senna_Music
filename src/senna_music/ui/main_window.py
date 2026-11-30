@@ -775,7 +775,7 @@ class MainWindow(QMainWindow):
             layout.addWidget(QLabel("Download destination"))
             destination_row = QHBoxLayout()
             self.download_folder_input = QLineEdit(
-                get_setting("download_folder", str(default_download_folder()))
+                get_setting("download_folder", "") or str(default_download_folder())
             )
             self.download_folder_input.setPlaceholderText("Choose where downloaded music is stored")
             destination_row.addWidget(self.download_folder_input, 1)
@@ -1099,12 +1099,9 @@ class MainWindow(QMainWindow):
                 lambda _checked=False, search_result=payload:
                     self._enqueue_search_results([search_result])
             )
-        elif isinstance(payload, dict) and payload.get("local_track"):
-            
         self.search_results_table.setCellWidget(row, 4, download_button)
-
         self.search_results_table.setSortingEnabled(True)
-        
+
 
     def _on_source_results(self, _source: str, results: list[SearchResult]) -> None:
         for result in results:
@@ -1126,7 +1123,6 @@ class MainWindow(QMainWindow):
             self.search_status.setText("No results found.")
         else:
             self.search_status.setText("Search complete.")
-        
 
     def _apply_search_filter(self, source: str) -> None:
         if not hasattr(self, "search_results_table"):
