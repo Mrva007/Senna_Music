@@ -68,15 +68,17 @@ The roadmap tracks implementation work, not a second copy of the decision log. A
 - [ ] Fix issues found during the end-to-end test cycle.
 - [ ] Update project status and mark V1 release readiness only after the test build is validated.
 
-## Next focused GUI correction milestone
+## Completed GUI correction milestone — PR #41
 
-- [ ] Keep Home in navigation as an empty/inactive placeholder until its future role is defined.
-- [ ] Move Download Queue into Download; remove the separate Download Queue navigation item.
-- [ ] Keep Home as a placeholder and place online Search, Results, and Download Queue together in Download; add a draggable horizontal splitter with more default space allocated to Search.
-- [ ] Move Local Music folder management into a separate dialog launched by a compact **Manage Music Folders** button; maximize track-list space.
-- [ ] Reorder search result columns to Artist, Track, compact Duration, and a per-row Download action.
-- [ ] Display Artist and Track distinctly in compact and expanded player views.
-- [ ] Run a focused architecture review of `senna_music/core` before the Music feature set is complete; make only minimal preparations needed for future Video.
+- [x] Keep Home in navigation as an empty/inactive placeholder until its future role is defined.
+- [x] Move Download Queue into Download; remove the separate Download Queue navigation item.
+- [x] Keep Home as a placeholder and place online Search, Results, and Download Queue together in Download; add a draggable horizontal splitter with more default space allocated to Search.
+- [x] Move Local Music folder management into a separate dialog launched by a compact **Manage Music Folders** button; maximize track-list space.
+- [x] Reorder search result columns to Artist, Track, compact Duration, and a per-row Download action.
+- [x] Display Artist and Track distinctly in compact and expanded player views.
+- [x] Review `senna_music/core` for future Video compatibility. No broad refactor is needed now; keep current Music modules and user-data paths stable, and add Video-specific modules only when that work begins.
+
+**Verification:** PR #41 CI passed (pytest + Ruff), and the Windows Test Build passed through ZIP artifact upload.
 
 ## Later milestones
 
