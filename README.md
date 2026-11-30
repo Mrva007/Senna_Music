@@ -18,7 +18,7 @@ The existing repository (`Senna_Music`) and internal Python package (`senna_musi
 - Organize tracks with playlists and Favorites collections, including saved drag-and-drop ordering.
 
 ### Integrated search
-- Search Local Music, YouTube, Spotify metadata, and SoundCloud from Home.
+- Search Local Music, YouTube, Spotify metadata, and SoundCloud from the Download workspace.
 - Use source-specific adapters and a unified results interface.
 - Enable or disable online sources and filter results by source.
 - View result details, source links, and recent search history.

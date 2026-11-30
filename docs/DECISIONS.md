@@ -20,7 +20,7 @@ This log records owner-approved product decisions. Proposals and unresolved ques
 | D-014 | Users manually create and manage playlists; no automatic artist/album/genre cataloguing. | Accepted |
 | D-015 | No separate download History page; show only current and waiting tasks in Download Queue. | Accepted |
 | D-016 | Local Music is a separate GUI page. | Accepted |
-| D-017 | Home page places Search at the top, followed by Recently Played, Playlists, and Local Music stacked vertically; empty sections are hidden. | Accepted |
+| D-017 | Home page places Search at the top, followed by Recently Played, Playlists, and Local Music stacked vertically; empty sections are hidden. | Superseded by D-178; retained for history. |
 | D-018 | One shared search covers supported online sources and Local Music; results show their source, can be filtered by source, and appear in a list with track name, artist, album, and source. | Accepted |
 | D-019 | The shared GUI standard for future applications is a left navigation menu and a central workspace; Senna Music's navigation can collapse to an icon-only panel. | Accepted |
 | D-020 | Left navigation order: Home, Local Music, Playlists, Favorites, Download Queue, Connected Services, Settings. Search is accessed from Home, not a separate navigation item. | Accepted |

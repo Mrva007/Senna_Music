@@ -37,18 +37,11 @@ The accepted left-navigation order is:
 
 There is no separate Search navigation item. Search is available from the Home page.
 
-## 4. Accepted Home page and global search
+## 4. Home placeholder and Download search
 
-The Home page uses a vertical layout:
+Home remains a placeholder reserved for the owner's future plans.
 
-1. Shared search at the top.
-2. Recently Played section.
-3. Playlists section.
-4. Local Music section.
-
-The sections below Search are stacked vertically, one after another. A section is displayed only when it has data; empty sections are hidden.
-
-The Home search provides one integrated music-search experience covering Local Music and the three initial online sources: YouTube, Spotify, and SoundCloud. Online sources are queried simultaneously by default. Results from all sources are combined in one compact list/table rather than large visual cards. The list includes track/title, artist, album when available, and a clearly visible **Source** column. Users can filter by All Sources or an individual source. A Download action is available for results that the local download workflow can process. Each source is handled by its own search adapter; the user does not need to visit each provider separately.
+The Download page provides one integrated music-search and download workspace covering Local Music and the three initial online sources: YouTube, Spotify, and SoundCloud. Online sources are queried simultaneously by default. Search controls appear above Search Results, with a draggable horizontal splitter between the search area and results. The search area receives more vertical space by default. Search results use a compact list/table with Artist, Track, Duration, and a per-result Download action. Users can filter by All Sources or an individual source. The Download Queue is available below the search/results area on the same Download page. Each source is handled by its own search adapter; the user does not need to visit each provider separately.
 
 This is a dedicated music-search interface, not a general-purpose web browser. It may use source-specific web/search mechanisms; no official provider API or OAuth integration is assumed as a prerequisite for this search concept. The exact technical acquisition method for each source remains to be validated. The existing compact and expanded local Music Player remains part of the application.
 
