@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ctypes
 import sys
 
 from PySide6.QtGui import QIcon
@@ -12,6 +13,8 @@ from senna_music.ui.main_window import MainWindow
 
 def main() -> int:
     initialize_database()
+    if sys.platform == "win32":
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Admir.SennaMusic")
     app = QApplication(sys.argv)
     app.setApplicationName("Senna Music")
     app.setOrganizationName("Admir")
