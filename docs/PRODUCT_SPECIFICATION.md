@@ -324,6 +324,6 @@ The existing implementation was reviewed before the Music feature set is conside
 - Current services such as `scanner.py`, `metadata.py`, `lyrics.py`, and `downloads.py` are audio/music-specific. Search and collection models are also currently music-oriented.
 - There is no dedicated Video package or Video implementation yet. The existing `core` should not be described as a completed media-agnostic engine.
 - **Technical recommendation:** keep the current package, Music modules, database filename, and user-data directory stable. No broad restructuring is justified during the current Music milestone. When Video implementation begins, add a Video-specific domain module and extend shared storage/download queue structures only in response to concrete Video requirements.
-- The current database location (`Senna Music/Admir/senna_music.sqlite3`) must remain stable during the public branding migration so existing music libraries, settings, registered folders, and download records continue to be found.
+- The current platformdirs user-data location (app name `Senna Music`, app author `Admir`) and database filename `senna_music.sqlite3` must remain stable during the public branding migration so existing music libraries, settings, registered folders, and download records continue to be found.
 
 This review records the current technical assessment; it does not authorize implementation of Video.
