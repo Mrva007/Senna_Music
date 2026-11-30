@@ -582,7 +582,9 @@ class MainWindow(QMainWindow):
                 button.clicked.connect(callback)
                 actions.addWidget(button)
             layout.addLayout(actions)
-            self.download_status = QLabel("Downloads are stored in the folder selected in Settings.")
+            self.download_status = QLabel(
+                "Downloads are stored in the folder selected in Settings."
+            )
             self.download_status.setObjectName("muted")
             layout.addWidget(self.download_status)
             self.download_table = QTableWidget(0, 7)
