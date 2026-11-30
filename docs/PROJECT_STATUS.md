@@ -7,11 +7,11 @@
 
 ## Current GitHub state
 
-- PRs #15–#39 are merged into `main` (including PR #38 online-search entry-point fix and PR #39 Windows Taskbar application identity fix).
-- Latest code fixes: PR #38 and PR #39. The latest repository update after those fixes is the owner-uploaded `USER_TESTING_002.md` evidence.
-- PR #35 CI passed: all 38 pytest tests and Ruff checks passed.
-- PR #35 Windows Test Build passed: packaging completed, executable and branding assets were verified, and the ZIP artifact was uploaded.
-- The generated `SennaMusic-Windows-x64` artifact is available in GitHub Actions for 14 days (until 2026-12-13). It is a test artifact, not a signed installer.
+- PRs #15–#41 are merged into `main` (PR #40 records the Senna Media Player direction; PR #41 implements the latest GUI corrections).
+- Latest code change: PR #41 — Download workspace, Home placeholder, Local Music folder dialog, search-result layout, and separated player metadata.
+- PR #41 CI passed: pytest and Ruff checks completed successfully.
+- PR #41 Windows Test Build passed: PyInstaller packaging, executable/branding verification, ZIP creation, and artifact upload all completed successfully.
+- The `SennaMusic-Windows-x64` test artifact from PR #41 is available in GitHub Actions until 2026-12-14. It is not a signed installer or a validated end-user release.
 - FFmpeg remains an external dependency; it is not bundled.
 - GitHub `main` is the source of truth. No unmerged implementation is considered complete.
 
@@ -32,10 +32,19 @@
 - Windows GitHub Actions CI runs pytest and Ruff for pull requests and pushes to `main`.
 - A separate Windows Test Build workflow packages the application as a PyInstaller one-folder distribution, verifies the executable and bundled branding assets, and uploads a ZIP artifact.
 
-## Next owner-confirmed GUI work
+## Architecture review — completed 2026-11-30
 
-1. Move Local Music folder management into a separate dialog opened by a compact **Manage Music Folders** button; maximize track-list space.
-2. Review the existing `senna_music/core` structure before the Music feature set is complete, making only necessary preparations for future Video.
+- Existing package: `src/senna_music/`, with `core/` as a service namespace.
+- Shared foundation: `core/storage.py` owns SQLite connection, settings, library/collection tables, and the persistent download queue.
+- Current audio-specific services inside `core/`: `scanner.py`, `metadata.py`, `lyrics.py`, and `downloads.py`; `collections.py` and `search.py` are also currently shaped around music tracks and results.
+- There is no separate `music/` or `video/` package yet, and no Video implementation. The current `core` is a useful service foundation, not a finished media-agnostic engine.
+- **Recommendation:** do not reorganize the working Music code now. Keep the existing Python package, database filename, and user-data directory stable. When Video implementation begins, add a separate Video domain module and extend shared queue/storage structures only where concrete Video requirements need it. Keep current Music behaviour and data intact.
+
+## Next owner-confirmed work
+
+1. Owner-side Windows smoke testing of the PR #41 test build and current Music workflows.
+2. Continue remaining V1 validation: provider sessions/search reliability, permitted downloads and FFmpeg conversions, queue recovery, playback, lyrics, and GUI workflows.
+3. Keep the planned Video expansion deferred until the Music milestone is sufficiently validated.
 
 ## Current milestone: validation and release readiness
 

@@ -50,7 +50,7 @@ The generated ZIP is a CI test artifact, not a signed installer or a validated e
 - Public application name: **Senna Media Player**. The current executable/window branding will be migrated in a separate, controlled change; this documentation update does not rename the built application.
 - Music remains the current implementation priority.
 - Video is a later expansion within the same application: a Video Library tab, video support in the existing Download area, and a dedicated video playback screen. No video functionality is being implemented now.
-- Before the Music feature set is complete, review the existing `senna_music/core` foundation and confirm that the current module boundaries can support Music and future Video without premature complexity.
+- Architecture review completed on 2026-11-30: keep the current `senna_music` package and `core` structure stable for the Music milestone. No broad refactor is needed now; add Video-specific modules and only the shared data/queue extensions required when Video implementation begins.
 - Keep the existing GitHub repository and internal Python package name unless a future technical reason justifies changing them.
 
 ## Validation still required

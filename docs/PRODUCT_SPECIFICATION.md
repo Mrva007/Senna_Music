@@ -313,3 +313,17 @@ This section supersedes earlier statements in this document that describe Video 
 - Search results use the order **Artist**, **Track**, compact **Duration**, and a per-result **Download** action. Artist and Track are displayed distinctly in both player views.
 
 The public branding migration is a separate controlled task. This planning update does not change the current executable name, installed application identity, taskbar identity, user-data paths, database, or settings.
+
+
+## 17. Architecture review — 2026-11-30
+
+The existing implementation was reviewed before the Music feature set is considered complete.
+
+- `senna_music` is the internal Python package; `senna_music.core` already exists as a service namespace.
+- `core/storage.py` provides the shared SQLite connection and stores settings, music library data, playlists/Favorites, and the persistent download queue.
+- Current services such as `scanner.py`, `metadata.py`, `lyrics.py`, and `downloads.py` are audio/music-specific. Search and collection models are also currently music-oriented.
+- There is no dedicated Video package or Video implementation yet. The existing `core` should not be described as a completed media-agnostic engine.
+- **Technical recommendation:** keep the current package, Music modules, database filename, and user-data directory stable. No broad restructuring is justified during the current Music milestone. When Video implementation begins, add a Video-specific domain module and extend shared storage/download queue structures only in response to concrete Video requirements.
+- The current platformdirs user-data location (app name `Senna Music`, app author `Admir`) and database filename `senna_music.sqlite3` must remain stable during the public branding migration so existing music libraries, settings, registered folders, and download records continue to be found.
+
+This review records the current technical assessment; it does not authorize implementation of Video.
