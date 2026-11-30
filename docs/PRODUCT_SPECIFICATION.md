@@ -307,7 +307,8 @@ This section supersedes earlier statements in this document that describe Video 
 - Before the Music feature set is complete, review the existing `senna_music/core` foundation and module boundaries. Make only the small structural preparations actually needed to support future Music and Video modules; avoid speculative abstractions and do not implement Video.
 - Keep Home in the navigation. Its current page may remain empty or inactive until its future purpose is defined.
 - Download Queue belongs only within the Download area; it is not a separate navigation destination.
-- Home keeps Search above Results on the same page, with a draggable horizontal splitter. Search receives more space by default and Results less.
+- Home remains an empty or inactive placeholder for future plans.
+- The Download page contains online Search, Results, and Download Queue together. Search is above Results, with a draggable horizontal splitter; Search receives more space by default and Results less.
 - Local Music folder management opens in a separate dialog from a compact **Manage Music Folders** button; the track list receives the maximum available space.
 - Search results use the order **Artist**, **Track**, compact **Duration**, and a per-result **Download** action. Artist and Track are displayed distinctly in both player views.
 
