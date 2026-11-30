@@ -62,6 +62,30 @@ def test_build_target_path_organizes_and_sanitizes_names(tmp_path):
     assert target.suffix == ".mp3"
 
 
+def test_build_target_path_replaces_underscores_with_spaces(tmp_path):
+    target = build_target_path(
+        {
+            "artist": "Dino_Merlin",
+            "album": "Official_Audio",
+            "title": "Dino_Merlin_-_Kad_si_rekla_da_me_voli_Official_Audio_2000",
+        },
+        tmp_path,
+        "mp3",
+    )
+    assert target.parts[-3] == "Dino Merlin"
+    assert target.parts[-2] == "Official Audio"
+    assert target.name == "Dino Merlin - Kad si rekla da me voli Official Audio 2000.mp3"
+
+
+def test_build_target_path_collapses_spaces_and_removes_invalid_characters(tmp_path):
+    target = build_target_path(
+        {"artist": "Artist", "album": "Album", "title": "Song:  Name__Live"},
+        tmp_path,
+        "mp3",
+    )
+    assert target.name == "Song Name Live.mp3"
+
+
 def test_download_audio_skips_existing_target_without_overwrite(monkeypatch, tmp_path):
     target = build_target_path(sample_task(), tmp_path, "webm")
     target.parent.mkdir(parents=True)
