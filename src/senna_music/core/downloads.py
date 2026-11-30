@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import threading
 from collections.abc import Callable
 from pathlib import Path
@@ -8,7 +9,6 @@ from typing import Any
 from mutagen import File as MutagenFile
 from mutagen import MutagenError
 from yt_dlp import YoutubeDL
-from yt_dlp.utils import sanitize_filename
 
 
 class DownloadCancelled(RuntimeError):
@@ -16,8 +16,14 @@ class DownloadCancelled(RuntimeError):
 
 
 def _safe_component(value: str, fallback: str) -> str:
-    cleaned = sanitize_filename(value.strip(), restricted=True).strip(" .")
-    return cleaned or fallback
+    # Keep readable spaces instead of yt-dlp's restricted underscore format.
+    cleaned = re.sub(r"""[<>:"/\\\\|?*\\x00-\\x1f]""", " ", value.replace("_", " "))
+    cleaned = re.sub(r"\\s+", " ", cleaned).strip(" .")
+    if not cleaned or cleaned in {".", ".."}:
+        return fallback
+    if re.match(r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\.|$)", cleaned, re.IGNORECASE):
+        cleaned = f"file {cleaned}"
+    return cleaned
 
 
 def build_target_path(task: dict[str, Any], destination: str | Path, extension: str) -> Path:
