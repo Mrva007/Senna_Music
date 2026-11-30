@@ -44,7 +44,7 @@ Home remains a placeholder reserved for the owner's future plans.
 The Download page combines search controls, Search Results, and Download Queue:
 - Search controls remain at the top; Search Results sits directly below them without a splitter.
 - Search Results columns are **Artist**, **Track**, **Duration**, **Source**, and **Download**, in that order. Album is not displayed.
-- Each supported result has a compact per-row **Download** button. Unavailable/local rows show their corresponding disabled status.
+- Each result row has a compact per-row **Download** button; it is disabled when the result has no direct downloadable item.
 - Recent Searches and the result Filter control are not displayed.
 - A draggable horizontal splitter separates Search Results from Download Queue.
 - Download Queue is not a separate navigation destination.
