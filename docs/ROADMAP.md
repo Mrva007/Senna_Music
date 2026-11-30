@@ -93,3 +93,13 @@ The roadmap tracks implementation work, not a second copy of the decision log. A
 ## Definition of done
 
 A task is complete when its acceptance criteria are met, relevant tests pass, documentation reflects the implementation, and the PR records the verification evidence. A feature that passes automated CI may still require a Windows desktop smoke test before it is considered validated.
+
+
+## Download workspace corrections — PR #43
+
+- [x] Remove Recent Searches and Filter from Download.
+- [x] Place Search Results directly below search controls without a splitter.
+- [x] Restore Source and keep Album out of Search Results.
+- [x] Move the draggable splitter between Search Results and Download Queue.
+- [x] Size the Download column to its button text and label each action **Download**.
+- [x] Use a default Downloads/Senna Music destination and allow changing it in Settings.

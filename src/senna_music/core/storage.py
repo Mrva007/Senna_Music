@@ -5,13 +5,18 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any
 
-from platformdirs import user_data_path
+from platformdirs import user_data_path, user_downloads_path
 
 
 def database_path() -> Path:
     """Return the per-user SQLite database path."""
     folder = user_data_path("Senna Music", "Admir", ensure_exists=True)
     return folder / "senna_music.sqlite3"
+
+
+def default_download_folder() -> Path:
+    """Return the default per-user download folder."""
+    return Path(user_downloads_path()) / "Senna Music"
 
 
 def connect(path: str | Path | None = None) -> sqlite3.Connection:

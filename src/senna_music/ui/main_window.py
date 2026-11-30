@@ -71,6 +71,7 @@ from senna_music.core.metadata import read_cover_art, update_track_metadata
 from senna_music.core.scanner import scan_library
 from senna_music.core.search import SearchResult, search_source
 from senna_music.core.storage import (
+    default_download_folder,
     add_download_task,
     add_library_folder,
     clear_finished_download_tasks,
@@ -465,8 +466,8 @@ class MainWindow(QMainWindow):
             search_panel = QWidget()
             search_layout = QVBoxLayout(search_panel)
             search_layout.setContentsMargins(0, 0, 0, 0)
-            search_layout.setSpacing(10)
-            search_panel.setMinimumHeight(190)
+            search_layout.setSpacing(8)
+            search_panel.setMinimumHeight(105)
 
             search_row = QHBoxLayout()
             self.search_input = QLineEdit()
@@ -481,49 +482,26 @@ class MainWindow(QMainWindow):
             search_row.addWidget(self.search_button)
             search_layout.addLayout(search_row)
 
-            history_row = QHBoxLayout()
-            history_row.addWidget(QLabel("Recent searches"))
-            self.search_history_combo = QComboBox()
-            self.search_history_combo.addItem("Choose a recent search")
-            self.search_history_combo.activated.connect(self._select_search_history)
-            history_row.addWidget(self.search_history_combo, 1)
-            clear_history_button = QPushButton("Clear History")
-            self._set_action_button_icon(clear_history_button, "trash-2")
-            clear_history_button.clicked.connect(self._clear_search_history)
-            history_row.addWidget(clear_history_button)
-            search_layout.addLayout(history_row)
-
-            filter_row = QHBoxLayout()
-            filter_row.addWidget(QLabel("Filter"))
-            self.search_filter = QComboBox()
-            self.search_filter.addItems(
-                ["All Sources", "Local Music", "YouTube", "Spotify", "SoundCloud"]
-            )
-            self.search_filter.currentTextChanged.connect(self._apply_search_filter)
-            filter_row.addWidget(self.search_filter)
-            filter_row.addStretch(1)
-            search_layout.addLayout(filter_row)
-
             self.search_status = QLabel(
                 "Enable one or more sources on Search Sources to start online discovery."
             )
             self.search_status.setObjectName("muted")
             self.search_status.setWordWrap(True)
             search_layout.addWidget(self.search_status)
-            search_layout.addStretch(1)
+            layout.addWidget(search_panel)
 
             results_panel = QWidget()
             results_layout = QVBoxLayout(results_panel)
             results_layout.setContentsMargins(0, 0, 0, 0)
             results_layout.setSpacing(6)
-            results_panel.setMinimumHeight(140)
+            results_panel.setMinimumHeight(130)
             results_heading = QLabel("Search Results")
             results_heading.setObjectName("sectionTitle")
             results_layout.addWidget(results_heading)
 
-            self.search_results_table = QTableWidget(0, 4)
+            self.search_results_table = QTableWidget(0, 5)
             self.search_results_table.setHorizontalHeaderLabels(
-                ["Artist", "Track", "Duration", "Download"]
+                ["Artist", "Track", "Duration", "Source", "Download"]
             )
             self.search_results_table.setSelectionBehavior(
                 QTableWidget.SelectionBehavior.SelectRows
@@ -536,9 +514,9 @@ class MainWindow(QMainWindow):
             search_header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
             search_header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
             search_header.setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
-            search_header.setSectionResizeMode(3, QHeaderView.ResizeMode.Fixed)
+            search_header.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+            search_header.setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
             self.search_results_table.setColumnWidth(2, 78)
-            self.search_results_table.setColumnWidth(3, 112)
             self.search_results_table.setSortingEnabled(True)
             self.search_results_table.setSelectionMode(
                 QTableWidget.SelectionMode.ExtendedSelection
@@ -552,19 +530,14 @@ class MainWindow(QMainWindow):
             self.search_results_table.cellDoubleClicked.connect(self._open_search_result)
             results_layout.addWidget(self.search_results_table, 1)
 
-            search_splitter = QSplitter(Qt.Orientation.Vertical)
-            search_splitter.setChildrenCollapsible(False)
-            search_splitter.addWidget(search_panel)
-            search_splitter.addWidget(results_panel)
-            search_splitter.setStretchFactor(0, 3)
-            search_splitter.setStretchFactor(1, 2)
-            search_splitter.setSizes([280, 180])
-            layout.addWidget(search_splitter, 3)
-            self._refresh_search_history()
-
+            queue_panel = QWidget()
+            queue_layout = QVBoxLayout(queue_panel)
+            queue_layout.setContentsMargins(0, 0, 0, 0)
+            queue_layout.setSpacing(6)
+            queue_panel.setMinimumHeight(150)
             queue_heading = QLabel("Download Queue")
             queue_heading.setObjectName("sectionTitle")
-            layout.addWidget(queue_heading)
+            queue_layout.addWidget(queue_heading)
 
             actions = QHBoxLayout()
             controls = (
@@ -581,12 +554,12 @@ class MainWindow(QMainWindow):
                 self._set_action_button_icon(button, icon_name)
                 button.clicked.connect(callback)
                 actions.addWidget(button)
-            layout.addLayout(actions)
+            queue_layout.addLayout(actions)
             self.download_status = QLabel(
-                "Downloads are stored in the folder selected in Settings."
+                "Downloads are stored in the destination configured in Settings."
             )
             self.download_status.setObjectName("muted")
-            layout.addWidget(self.download_status)
+            queue_layout.addWidget(self.download_status)
             self.download_table = QTableWidget(0, 7)
             self.download_table.setHorizontalHeaderLabels(
                 ["Track", "Artist", "Album", "Format", "Status", "Progress", "Source"]
@@ -598,7 +571,16 @@ class MainWindow(QMainWindow):
             self.download_table.horizontalHeader().setSectionResizeMode(
                 QHeaderView.ResizeMode.Stretch
             )
-            layout.addWidget(self.download_table, 2)
+            queue_layout.addWidget(self.download_table, 1)
+
+            results_queue_splitter = QSplitter(Qt.Orientation.Vertical)
+            results_queue_splitter.setChildrenCollapsible(False)
+            results_queue_splitter.addWidget(results_panel)
+            results_queue_splitter.addWidget(queue_panel)
+            results_queue_splitter.setStretchFactor(0, 3)
+            results_queue_splitter.setStretchFactor(1, 2)
+            results_queue_splitter.setSizes([300, 220])
+            layout.addWidget(results_queue_splitter, 1)
             self._refresh_download_queue()
 
         elif name == "Search Sources":
@@ -792,7 +774,9 @@ class MainWindow(QMainWindow):
         elif name == "Settings":
             layout.addWidget(QLabel("Download destination"))
             destination_row = QHBoxLayout()
-            self.download_folder_input = QLineEdit(get_setting("download_folder", ""))
+            self.download_folder_input = QLineEdit(
+                get_setting("download_folder", str(default_download_folder()))
+            )
             self.download_folder_input.setPlaceholderText("Choose where downloaded music is stored")
             destination_row.addWidget(self.download_folder_input, 1)
             browse_destination = QPushButton("Browse")
@@ -1039,7 +1023,6 @@ class MainWindow(QMainWindow):
         if self._search_worker is not None and self._search_worker.isRunning():
             return
 
-        self._remember_search(query)
         self.search_results_table.setRowCount(0)
         normalized_query = self._normalize_search_text(query)
         local_matches = []
@@ -1069,7 +1052,6 @@ class MainWindow(QMainWindow):
             self.search_status.setText(
                 f"{len(local_matches)} local matches. No online sources are enabled."
             )
-            self._apply_search_filter(self.search_filter.currentText())
             return
 
         client_id = keyring.get_password(KEYRING_SERVICE, "spotify_client_id") or ""
@@ -1083,7 +1065,6 @@ class MainWindow(QMainWindow):
         self._search_worker.source_failed.connect(self._on_source_failed)
         self._search_worker.finished.connect(self._search_completed)
         self._search_worker.start()
-        self._apply_search_filter(self.search_filter.currentText())
 
     def _append_search_row(self, result: dict | SearchResult) -> None:
         self.search_results_table.setSortingEnabled(False)
@@ -1107,9 +1088,12 @@ class MainWindow(QMainWindow):
         self.search_results_table.setItem(row, 0, artist_item)
         self.search_results_table.setItem(row, 1, QTableWidgetItem(str(title or "")))
         self.search_results_table.setItem(row, 2, QTableWidgetItem(str(duration or "")))
+        source = result.source if isinstance(result, SearchResult) else result.get("source", "")
+        self.search_results_table.setItem(row, 3, QTableWidgetItem(str(source or "")))
 
         download_button = QPushButton("Download" if can_download else "Unavailable")
         download_button.setEnabled(can_download)
+        download_button.setFixedWidth(download_button.sizeHint().width())
         if can_download:
             download_button.clicked.connect(
                 lambda _checked=False, search_result=payload:
@@ -1117,7 +1101,7 @@ class MainWindow(QMainWindow):
             )
         elif isinstance(payload, dict) and payload.get("local_track"):
             download_button.setText("Local")
-        self.search_results_table.setCellWidget(row, 3, download_button)
+        self.search_results_table.setCellWidget(row, 4, download_button)
 
         self.search_results_table.setSortingEnabled(True)
         self._apply_search_filter(self.search_filter.currentText())
@@ -2576,13 +2560,10 @@ class MainWindow(QMainWindow):
     def _enqueue_search_results(
         self, results: list[SearchResult], requested_format: str | None = None
     ) -> None:
-        destination = get_setting("download_folder", "")
+        destination = get_setting("download_folder", "").strip()
         if not destination or not Path(destination).expanduser().is_dir():
-            destination = QFileDialog.getExistingDirectory(
-                self, "Choose Download Folder", str(Path.home())
-            )
-            if not destination:
-                return
+            destination = str(default_download_folder())
+            Path(destination).mkdir(parents=True, exist_ok=True)
             set_setting("download_folder", destination)
             if hasattr(self, "download_folder_input"):
                 self.download_folder_input.setText(destination)

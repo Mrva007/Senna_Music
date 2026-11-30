@@ -31,17 +31,24 @@ The accepted left-navigation order is:
 2. Local Music
 3. Playlists
 4. Favorites
-5. Download Queue
+5. Download
 6. Search Sources
 7. Settings
 
 There is no separate Search navigation item. Search is available from the Home page.
 
-## 4. Home placeholder and Download search
+## 4. Home placeholder and Download workspace
 
 Home remains a placeholder reserved for the owner's future plans.
 
-The Download page provides one integrated music-search and download workspace covering Local Music and the three initial online sources: YouTube, Spotify, and SoundCloud. Online sources are queried simultaneously by default. Search controls appear above Search Results, with a draggable horizontal splitter between the search area and results. The search area receives more vertical space by default. Search results use a compact list/table with Artist, Track, Duration, and a per-result Download action. Users can filter by All Sources or an individual source. The Download Queue is available below the search/results area on the same Download page. Each source is handled by its own search adapter; the user does not need to visit each provider separately.
+The Download page combines search controls, Search Results, and Download Queue:
+- Search controls remain at the top; Search Results sits directly below them without a splitter.
+- Search Results columns are **Artist**, **Track**, **Duration**, **Source**, and **Download**, in that order. Album is not displayed.
+- Each supported result has a compact per-row **Download** button. Unavailable/local rows show their corresponding disabled status.
+- Recent Searches and the result Filter control are not displayed.
+- A draggable horizontal splitter separates Search Results from Download Queue.
+- Download Queue is not a separate navigation destination.
+- Search covers Local Music, YouTube, Spotify, and SoundCloud. Each result identifies its source in the Source column.
 
 This is a dedicated music-search interface, not a general-purpose web browser. It may use source-specific web/search mechanisms; no official provider API or OAuth integration is assumed as a prerequisite for this search concept. The exact technical acquisition method for each source remains to be validated. The existing compact and expanded local Music Player remains part of the application.
 
@@ -66,28 +73,9 @@ Favorites supports favourite tracks and user-created collections. A new collecti
 
 ### Download Queue
 
-Download Queue is a separate page in the left navigation. Its accepted columns are:
+Download Queue is displayed below Search Results on the Download page, separated from the results by a draggable horizontal splitter. It is not a separate navigation destination.
 
-- Status
-- Track
-- Artist
-- Service / Source
-- Progress
-- File size
-- Estimated remaining time
-
-Accepted controls:
-
-- Start
-- Pause / Resume
-- Cancel
-- Retry
-- Pause All
-- Resume All
-
-Tasks can be reordered with Drag & Drop. Reordering must not interrupt the active download. New tasks are added to the end of the queue. Only one download runs at a time.
-
-No separate download-history page is planned.
+Its accepted columns are Track, Artist, Album, Format, Status, Progress, and Source. Tasks run one at a time and are persisted so the queue can recover after restart. New tasks are added to the end of the queue.
 
 ### Search Sources
 
@@ -104,7 +92,7 @@ Accepted Settings categories:
 
 - General
 - Audio & Playback
-- Storage & Downloads
+- Storage & Downloads (including a configurable download destination; default: the user Downloads folder under a Senna Music subfolder)
 - Appearance
 - Language
 
