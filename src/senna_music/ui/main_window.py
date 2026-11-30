@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import random
 import shutil
 import threading
@@ -70,8 +71,8 @@ from senna_music.core.metadata import read_cover_art, update_track_metadata
 from senna_music.core.scanner import scan_library
 from senna_music.core.search import SearchResult, search_source
 from senna_music.core.storage import (
-    default_download_folder,
     add_download_task,
+    default_download_folder,
     add_library_folder,
     clear_finished_download_tasks,
     delete_download_task,
