@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import random
 import shutil
 import threading
@@ -104,7 +103,6 @@ NAVIGATION_ICONS = {
 }
 MONITOR_INTERVAL_MS = 60_000
 KEYRING_SERVICE = "Senna Music"
-SEARCH_HISTORY_LIMIT = 20
 
 
 class SearchWorker(QThread):
@@ -960,40 +958,6 @@ class MainWindow(QMainWindow):
         decomposed = unicodedata.normalize("NFKD", value.casefold())
         return "".join(char for char in decomposed if not unicodedata.combining(char)).strip()
 
-    def _remember_search(self, query: str) -> None:
-        try:
-            history = json.loads(get_setting("search_history", "[]"))
-        except (TypeError, ValueError):
-            history = []
-        history = [item for item in history if item.casefold() != query.casefold()]
-        history.insert(0, query)
-        set_setting("search_history", json.dumps(history[:SEARCH_HISTORY_LIMIT]))
-        self._refresh_search_history()
-
-    def _refresh_search_history(self) -> None:
-        if not hasattr(self, "search_history_combo"):
-            return
-        try:
-            history = json.loads(get_setting("search_history", "[]"))
-        except (TypeError, ValueError):
-            history = []
-        self.search_history_combo.blockSignals(True)
-        self.search_history_combo.clear()
-        self.search_history_combo.addItem("Choose a recent search")
-        self.search_history_combo.addItems(history[:SEARCH_HISTORY_LIMIT])
-        self.search_history_combo.setCurrentIndex(0)
-        self.search_history_combo.blockSignals(False)
-
-    def _select_search_history(self, index: int) -> None:
-        if index <= 0:
-            return
-        self.search_input.setText(self.search_history_combo.itemText(index))
-        self._search()
-
-    def _clear_search_history(self) -> None:
-        set_setting("search_history", "[]")
-        self._refresh_search_history()
-
     def _save_spotify_credentials(self) -> None:
         client_id = self.spotify_client_id_input.text().strip()
         client_secret = self.spotify_client_secret_input.text().strip()
@@ -1088,7 +1052,9 @@ class MainWindow(QMainWindow):
         self.search_results_table.setItem(row, 0, artist_item)
         self.search_results_table.setItem(row, 1, QTableWidgetItem(str(title or "")))
         self.search_results_table.setItem(row, 2, QTableWidgetItem(str(duration or "")))
-        source = result.source if isinstance(result, SearchResult) else result.get("source", "")
+        source = (
+            result.source if isinstance(result, SearchResult) else result.get("source", "")
+        )
         self.search_results_table.setItem(row, 3, QTableWidgetItem(str(source or "")))
 
         download_button = QPushButton("Download")
@@ -1123,24 +1089,6 @@ class MainWindow(QMainWindow):
             self.search_status.setText("No results found.")
         else:
             self.search_status.setText("Search complete.")
-
-    def _apply_search_filter(self, source: str) -> None:
-        if not hasattr(self, "search_results_table"):
-            return
-        for row in range(self.search_results_table.rowCount()):
-            artist_item = self.search_results_table.item(row, 0)
-            payload = (
-                artist_item.data(Qt.ItemDataRole.UserRole) if artist_item else None
-            )
-            if isinstance(payload, SearchResult):
-                row_source = payload.source
-            elif isinstance(payload, dict):
-                row_source = payload.get("source", "")
-            else:
-                row_source = ""
-            self.search_results_table.setRowHidden(
-                row, source != "All Sources" and row_source != source
-            )
 
     def _open_search_result(self, row: int, _column: int) -> None:
         item = self.search_results_table.item(row, 0)
