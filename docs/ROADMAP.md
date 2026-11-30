@@ -72,7 +72,7 @@ The roadmap tracks implementation work, not a second copy of the decision log. A
 
 - [ ] Keep Home in navigation as an empty/inactive placeholder until its future role is defined.
 - [ ] Move Download Queue into Download; remove the separate Download Queue navigation item.
-- [ ] Add a draggable horizontal splitter between Home Search and Results, with more default space allocated to Search.
+- [ ] Keep Home as a placeholder and place online Search, Results, and Download Queue together in Download; add a draggable horizontal splitter with more default space allocated to Search.
 - [ ] Move Local Music folder management into a separate dialog launched by a compact **Manage Music Folders** button; maximize track-list space.
 - [ ] Reorder search result columns to Artist, Track, compact Duration, and a per-row Download action.
 - [ ] Display Artist and Track distinctly in compact and expanded player views.
