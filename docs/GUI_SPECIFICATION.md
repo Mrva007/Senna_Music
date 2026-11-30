@@ -339,7 +339,8 @@ This section is the latest authority where it conflicts with earlier navigation 
 ### Navigation and Home
 - Keep **Home** in the left navigation. Its current content may remain empty or inactive until its future purpose is defined.
 - Remove **Download Queue** as a separate navigation destination. The queue belongs only inside the **Download** area.
-- Home search and results remain together on Home. Search is above results; initially give Search more vertical space and Results less.
+- Keep Home empty or inactive as a placeholder until its future purpose is defined.
+- Put online Search, Results, and Download Queue together inside the **Download** page. Search is above Results; initially give Search more vertical space and Results less.
 - Add a horizontal splitter between Search and Results so the user can drag it to resize both areas.
 
 ### Local Music folder management
