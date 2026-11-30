@@ -1,8 +1,8 @@
-# Senna Music
+# Senna Media Player
 
-Senna Music is a **local-first Windows desktop music application** for managing and playing a personal music library, searching supported online music sources, and downloading audio when the source permits it.
+Senna Media Player is the planned public product name for this **local-first Windows desktop media application**. The current implemented feature set is music-focused: managing and playing a personal music library, searching supported online music sources, and downloading audio when the source permits it.
 
-The application is music-only. Video playback is out of scope.
+The existing repository (`Senna_Music`) and internal Python package (`senna_music`) remain unchanged. Video is a planned later expansion, not part of the current implementation.
 
 ## Current build
 
@@ -44,6 +44,14 @@ The application is music-only. Video playback is out of scope.
 - GitHub Actions validates tests/lint, builds the executable, verifies bundled branding assets, and uploads a ZIP test artifact.
 
 The generated ZIP is a CI test artifact, not a signed installer or a validated end-user release. FFmpeg remains an external dependency.
+
+## Planned product direction
+
+- Public application name: **Senna Media Player**. The current executable/window branding will be migrated in a separate, controlled change; this documentation update does not rename the built application.
+- Music remains the current implementation priority.
+- Video is a later expansion within the same application: a Video Library tab, video support in the existing Download area, and a dedicated video playback screen. No video functionality is being implemented now.
+- Before the Music feature set is complete, review the existing `senna_music/core` foundation and confirm that the current module boundaries can support Music and future Video without premature complexity.
+- Keep the existing GitHub repository and internal Python package name unless a future technical reason justifies changing them.
 
 ## Validation still required
 

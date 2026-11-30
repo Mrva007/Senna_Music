@@ -294,3 +294,22 @@ Following the owner's 2026-11-27 clarification, Spotify is not restricted to met
 Spotify track information may be used by a Python-based resolver to locate a corresponding audio result from another supported source (for example, matching title and artist), which then enters the common download workflow. This is not direct extraction of Spotify's protected audio stream. The resolver must display the actual download source and preserve separate source/download records.
 
 The first implementation target is a Windows desktop app built with Python, PySide6, and SQLite. The source adapters, authentication/session handling, yt-dlp/FFmpeg download workflow, and local audio playback are being implemented incrementally. This clarification supersedes the earlier Spotify metadata-only proposal and the concept-only implementation restriction.
+
+
+## 16. Owner clarification — Senna Media Player and future Video scope
+
+This section supersedes earlier statements in this document that describe Video as permanently out of scope, and earlier navigation wording that treats Download Queue as its own navigation destination.
+
+- **Planned public application name:** Senna Media Player.
+- The existing GitHub repository name `Senna_Music` and internal Python package `senna_music` can remain unchanged. Public branding does not require renaming internal code identifiers.
+- The current implementation priority remains Music. Video is planned as a later expansion of the same application, not as a separate application.
+- The future Video scope is intentionally limited at this stage to a Video Library tab, video support within the existing Download area, and a dedicated video playback screen. Detailed Video functionality and UI will be defined later; do not implement it in the current Music milestone.
+- Before the Music feature set is complete, review the existing `senna_music/core` foundation and module boundaries. Make only the small structural preparations actually needed to support future Music and Video modules; avoid speculative abstractions and do not implement Video.
+- Keep Home in the navigation. Its current page may remain empty or inactive until its future purpose is defined.
+- Download Queue belongs only within the Download area; it is not a separate navigation destination.
+- Home remains an empty or inactive placeholder for future plans.
+- The Download page contains online Search, Results, and Download Queue together. Search is above Results, with a draggable horizontal splitter; Search receives more space by default and Results less.
+- Local Music folder management opens in a separate dialog from a compact **Manage Music Folders** button; the track list receives the maximum available space.
+- Search results use the order **Artist**, **Track**, compact **Duration**, and a per-result **Download** action. Artist and Track are displayed distinctly in both player views.
+
+The public branding migration is a separate controlled task. This planning update does not change the current executable name, installed application identity, taskbar identity, user-data paths, database, or settings.

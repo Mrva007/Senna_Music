@@ -323,3 +323,33 @@ This section consolidates the owner's latest search decisions and takes preceden
 - Source controls are persistent only on this page.
 - Each source has enable/disable control and its source-specific settings/status.
 - YouTube and Spotify must support user-authenticated sessions when sign-in is required. The implementation will investigate browser-session/cookie handoff or another practical login flow. Passwords must not be stored in plaintext.
+
+
+## 12. Owner-confirmed updates — product direction and current GUI corrections
+
+This section is the latest authority where it conflicts with earlier navigation or music-only statements in this document.
+
+### Product identity and future media scope
+- Planned public application name: **Senna Media Player**.
+- Keep the GitHub repository name `Senna_Music` and internal Python package `senna_music`; changing those identifiers is not required for the public rename.
+- The current milestone remains Music. Video is a later expansion within this same application, not a second application.
+- Future Video scope: a Video Library tab, video support within the existing Download area, and a dedicated video playback screen. Do not implement these now.
+- Before completing the Music feature set, review the existing Core/module boundaries to ensure they can support future Video without introducing unnecessary abstraction.
+
+### Navigation and Home
+- Keep **Home** in the left navigation. Its current content may remain empty or inactive until its future purpose is defined.
+- Remove **Download Queue** as a separate navigation destination. The queue belongs only inside the **Download** area.
+- Keep Home empty or inactive as a placeholder until its future purpose is defined.
+- Put online Search, Results, and Download Queue together inside the **Download** page. Search is above Results; initially give Search more vertical space and Results less.
+- Add a horizontal splitter between Search and Results so the user can drag it to resize both areas.
+
+### Local Music folder management
+- Replace the inline folder-management area with a compact **Manage Music Folders** button on the Local Music page.
+- Open folder management in a separate dialog.
+- Give the track list the maximum available page space.
+- Preserve existing registered folders and all existing add, remove, and scan behaviour.
+
+### Search results and player
+- Search result column order: **Artist**, **Track**, **Duration**, then a per-result **Download** action.
+- Keep Duration compact so it does not consume unnecessary width.
+- Display Artist and Track as distinct pieces of information in both compact and expanded player views.

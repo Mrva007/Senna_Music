@@ -193,6 +193,15 @@ This log records owner-approved product decisions. Proposals and unresolved ques
 | D-172 | The owner authorized V1 application implementation on 2026-11-27. Prior concept-only implementation restriction is lifted. | Accepted |
 | D-173 | The first implementation target is a Windows desktop application using Python, PySide6, and SQLite. Source/download and audio libraries are integrated incrementally behind the shared Core. | Accepted |
 
+
+| D-174 | The planned public application name is **Senna Media Player**. The existing GitHub repository name `Senna_Music` and internal Python package `senna_music` may remain unchanged; public branding is separate from internal identifiers. | Accepted — branding migration deferred |
+| D-175 | The product is music-first now, with Video planned as a later expansion of the same application. The future scope includes a Video Library tab, extending the existing Download area to support video, and a dedicated video playback screen. Do not implement Video in the current Music milestone. | Accepted — future scope |
+| D-176 | Before the Music feature set is complete, perform a focused architecture review of the existing `senna_music/core` and module boundaries so the application can later support Music and Video without premature abstraction or unnecessary complexity. This is a review/preparation task, not authorization to implement Video. | Accepted |
+| D-177 | Keep Home in the left navigation. For now it may remain empty or inactive while its future purpose is being defined. Place Download Queue only inside the **Download** area; do not keep a separate Download Queue navigation destination. | Accepted |
+| D-178 | The **Download** page combines online search, search results, and Download Queue. Search is above results on the same page, initially receives more vertical space, and results receive less. A horizontal splitter between them allows the user to resize both areas. Home remains a placeholder for future plans. | Accepted |
+| D-179 | Move Local Music folder management into a separate dialog opened by a compact **Manage Music Folders** button. The Local Music page should give the track list the maximum available space while preserving existing folder registration, add/remove, and scan functionality. | Accepted |
+| D-180 | Search results display columns in this order: **Artist**, **Track**, **Duration**, followed by a per-result **Download** action. Duration should be compact. In both compact and expanded player views, Artist and Track must be visually distinct. | Accepted |
+
 ## Change control
 
 - Do not revise an accepted decision without explicit owner approval.

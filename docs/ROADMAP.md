@@ -68,8 +68,20 @@ The roadmap tracks implementation work, not a second copy of the decision log. A
 - [ ] Fix issues found during the end-to-end test cycle.
 - [ ] Update project status and mark V1 release readiness only after the test build is validated.
 
+## Next focused GUI correction milestone
+
+- [ ] Keep Home in navigation as an empty/inactive placeholder until its future role is defined.
+- [ ] Move Download Queue into Download; remove the separate Download Queue navigation item.
+- [ ] Keep Home as a placeholder and place online Search, Results, and Download Queue together in Download; add a draggable horizontal splitter with more default space allocated to Search.
+- [ ] Move Local Music folder management into a separate dialog launched by a compact **Manage Music Folders** button; maximize track-list space.
+- [ ] Reorder search result columns to Artist, Track, compact Duration, and a per-row Download action.
+- [ ] Display Artist and Track distinctly in compact and expanded player views.
+- [ ] Run a focused architecture review of `senna_music/core` before the Music feature set is complete; make only minimal preparations needed for future Video.
+
 ## Later milestones
 
+- Video Library tab, video downloads within the Download area, and a dedicated Video Player screen (scope to be defined later; not part of current Music implementation).
+- Public branding migration to **Senna Media Player** while retaining `Senna_Music` repository and `senna_music` internal package unless a technical reason requires otherwise.
 - CLI using the same Core.
 - Torrent adapter for lawful content.
 - AI-agent integration.

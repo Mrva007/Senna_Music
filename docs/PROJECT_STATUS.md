@@ -7,8 +7,8 @@
 
 ## Current GitHub state
 
-- PRs #15–#36 are merged into `main` (PR #36 updates project documentation).
-- Latest completed change: PR #35, adding repeatable Windows x64 test packaging with PyInstaller.
+- PRs #15–#39 are merged into `main` (including PR #38 online-search entry-point fix and PR #39 Windows Taskbar application identity fix).
+- Latest code fixes: PR #38 and PR #39. The latest repository update after those fixes is the owner-uploaded `USER_TESTING_002.md` evidence.
 - PR #35 CI passed: all 38 pytest tests and Ruff checks passed.
 - PR #35 Windows Test Build passed: packaging completed, executable and branding assets were verified, and the ZIP artifact was uploaded.
 - The generated `SennaMusic-Windows-x64` artifact is available in GitHub Actions for 14 days (until 2026-12-13). It is a test artifact, not a signed installer.
@@ -17,7 +17,7 @@
 
 ## Implemented foundation and features
 
-- Standalone, music-only, local-first Windows desktop application built with PySide6.
+- Music-first, local-first Windows desktop application built with PySide6; Video is planned as a later expansion of the same application.
 - Left navigation, central workspace, Home search, separate Local Music page, and bottom compact player.
 - SQLite persistence for settings, registered music folders, library tracks, playlists, Favorites, playback queue, and downloads.
 - Recursive local library scanning, background rescanning, metadata reading/editing, embedded artwork, and damaged-file reporting.
@@ -31,6 +31,15 @@
 - Lucide Icons established and integrated across navigation, player, and interface controls.
 - Windows GitHub Actions CI runs pytest and Ruff for pull requests and pushes to `main`.
 - A separate Windows Test Build workflow packages the application as a PyInstaller one-folder distribution, verifies the executable and bundled branding assets, and uploads a ZIP artifact.
+
+## Next owner-confirmed GUI work
+
+1. Keep Home in navigation; it may remain empty/inactive until its future purpose is defined.
+2. Move Download Queue inside Download and remove it as a separate navigation destination.
+3. Keep Home as a placeholder; place online Search, Results, and Download Queue together in Download, with a draggable horizontal splitter and more default space for Search.
+4. Move Local Music folder management into a separate dialog opened by a compact **Manage Music Folders** button; maximize track-list space.
+5. Correct search results to Artist, Track, compact Duration, and a Download action at the end of each result; display Artist and Track distinctly in both player views.
+6. After these GUI corrections, review the existing `senna_music/core` structure before the Music feature set is complete, making only necessary preparations for future Video.
 
 ## Current milestone: validation and release readiness
 
