@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
     QPlainTextEdit,
     QPushButton,
     QSlider,
+    QSplitter,
     QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
@@ -91,13 +92,13 @@ PAGES = [
     ("Local Music", "Local Music"),
     ("Playlists", "Playlists"),
     ("Favorites", "Favorites"),
-    ("Download Queue", "Download Queue"),
+    ("Download", "Download"),
     ("Search Sources", "Search Sources"),
     ("Settings", "Settings"),
 ]
 NAVIGATION_ICONS = {
     "Home": "house", "Local Music": "library", "Playlists": "list-music",
-    "Favorites": "heart", "Download Queue": "download",
+    "Favorites": "heart", "Download": "download",
     "Search Sources": "plug", "Settings": "settings",
 }
 MONITOR_INTERVAL_MS = 60_000
@@ -397,84 +398,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(title)
 
         if name == "Home":
-            intro = QLabel("Your music, in one place.")
-            intro.setObjectName("muted")
-            layout.addWidget(intro)
-            search_row = QHBoxLayout()
-            self.search_input = QLineEdit()
-            self.search_input.setPlaceholderText("Search tracks, artists or albums…")
-            self.search_input.setMinimumHeight(44)
-            self.search_input.returnPressed.connect(self._search)
-            self.search_button = QPushButton("Search")
-            self._set_action_button_icon(self.search_button, "search")
-            self.search_button.setMinimumHeight(44)
-            self.search_button.clicked.connect(self._search)
-            search_row.addWidget(self.search_input, 1)
-            search_row.addWidget(self.search_button)
-            layout.addLayout(search_row)
-
-            history_row = QHBoxLayout()
-            history_row.addWidget(QLabel("Recent searches"))
-            self.search_history_combo = QComboBox()
-            self.search_history_combo.addItem("Choose a recent search")
-            self.search_history_combo.activated.connect(self._select_search_history)
-            history_row.addWidget(self.search_history_combo, 1)
-            clear_history_button = QPushButton("Clear History")
-            self._set_action_button_icon(clear_history_button, "trash-2")
-            clear_history_button.clicked.connect(self._clear_search_history)
-            history_row.addWidget(clear_history_button)
-            layout.addLayout(history_row)
-
-            filter_row = QHBoxLayout()
-            filter_row.addWidget(QLabel("Filter"))
-            self.search_filter = QComboBox()
-            self.search_filter.addItems(
-                ["All Sources", "Local Music", "YouTube", "Spotify", "SoundCloud"]
-            )
-            self.search_filter.currentTextChanged.connect(self._apply_search_filter)
-            filter_row.addWidget(self.search_filter)
-            filter_row.addStretch(1)
-            layout.addLayout(filter_row)
-
-            self.search_status = QLabel(
-                "Enable one or more sources on Search Sources to start online discovery."
-            )
-            self.search_status.setObjectName("muted")
-            layout.addWidget(self.search_status)
-            self.search_results_table = QTableWidget(0, 5)
-            self.search_results_table.setHorizontalHeaderLabels(
-                ["Track", "Artist", "Album", "Duration", "Source"]
-            )
-            self.search_results_table.setSelectionBehavior(
-                QTableWidget.SelectionBehavior.SelectRows
-            )
-            self.search_results_table.setEditTriggers(
-                QTableWidget.EditTrigger.NoEditTriggers
-            )
-            self.search_results_table.verticalHeader().setVisible(False)
-            self.search_results_table.horizontalHeader().setSectionResizeMode(
-                QHeaderView.ResizeMode.Stretch
-            )
-            self.search_results_table.setSortingEnabled(True)
-            self.search_results_table.setSelectionMode(
-                QTableWidget.SelectionMode.ExtendedSelection
-            )
-            self.search_results_table.setContextMenuPolicy(
-                Qt.ContextMenuPolicy.CustomContextMenu
-            )
-            self.search_results_table.customContextMenuRequested.connect(
-                self._search_result_menu
-            )
-            self.search_results_table.cellDoubleClicked.connect(self._open_search_result)
-            layout.addWidget(self.search_results_table, 2)
-            self._refresh_search_history()
-            for section in ("Recently Played", "Playlists", "Local Music"):
-                heading = QLabel(section)
-                heading.setObjectName("sectionTitle")
-                layout.addWidget(heading)
-                hint = QLabel("Your " + section.lower() + " will appear here.")
-                hint.setObjectName("muted")
-                layout.addWidget(hint)
+            # Home is intentionally reserved for the owner's future plans.
             layout.addStretch(1)
 
         elif name == "Local Music":
@@ -484,10 +408,10 @@ class MainWindow(QMainWindow):
             intro.setObjectName("muted")
             layout.addWidget(intro)
             actions = QHBoxLayout()
-            add_button = QPushButton("Add Music Folder")
-            self._set_action_button_icon(add_button, "folder-plus")
-            add_button.clicked.connect(self._add_folder)
-            actions.addWidget(add_button)
+            manage_folders_button = QPushButton("Manage Music Folders")
+            self._set_action_button_icon(manage_folders_button, "folder")
+            manage_folders_button.clicked.connect(self._open_folder_manager)
+            actions.addWidget(manage_folders_button)
             self.scan_button = QPushButton("Scan Library")
             self._set_action_button_icon(self.scan_button, "refresh-cw")
             self.scan_button.clicked.connect(self._start_scan)
@@ -509,11 +433,6 @@ class MainWindow(QMainWindow):
             clear_filter_button.clicked.connect(self._clear_local_filter)
             view_row.addWidget(clear_filter_button)
             layout.addLayout(view_row)
-
-            self.folder_list = QListWidget()
-            self.folder_list.setMaximumHeight(105)
-            self.folder_list.setObjectName("folderList")
-            layout.addWidget(self.folder_list)
 
             self.scan_status = QLabel("")
             self.scan_status.setObjectName("muted")
@@ -539,15 +458,114 @@ class MainWindow(QMainWindow):
             self.track_table.cellDoubleClicked.connect(self._activate_local_view_row)
             layout.addWidget(self.track_table, 1)
 
-            remove_button = QPushButton("Remove Selected Folder")
-            self._set_action_button_icon(remove_button, "folder-minus")
-            remove_button.clicked.connect(self._remove_folder)
-            layout.addWidget(remove_button, 0, Qt.AlignmentFlag.AlignLeft)
-            self._refresh_folders()
             self._refresh_tracks()
 
 
-        elif name == "Download Queue":
+        elif name == "Download":
+            search_panel = QWidget()
+            search_layout = QVBoxLayout(search_panel)
+            search_layout.setContentsMargins(0, 0, 0, 0)
+            search_layout.setSpacing(10)
+            search_panel.setMinimumHeight(190)
+
+            search_row = QHBoxLayout()
+            self.search_input = QLineEdit()
+            self.search_input.setPlaceholderText("Search tracks, artists or albums…")
+            self.search_input.setMinimumHeight(40)
+            self.search_input.returnPressed.connect(self._search)
+            self.search_button = QPushButton("Search")
+            self._set_action_button_icon(self.search_button, "search")
+            self.search_button.setMinimumHeight(40)
+            self.search_button.clicked.connect(self._search)
+            search_row.addWidget(self.search_input, 1)
+            search_row.addWidget(self.search_button)
+            search_layout.addLayout(search_row)
+
+            history_row = QHBoxLayout()
+            history_row.addWidget(QLabel("Recent searches"))
+            self.search_history_combo = QComboBox()
+            self.search_history_combo.addItem("Choose a recent search")
+            self.search_history_combo.activated.connect(self._select_search_history)
+            history_row.addWidget(self.search_history_combo, 1)
+            clear_history_button = QPushButton("Clear History")
+            self._set_action_button_icon(clear_history_button, "trash-2")
+            clear_history_button.clicked.connect(self._clear_search_history)
+            history_row.addWidget(clear_history_button)
+            search_layout.addLayout(history_row)
+
+            filter_row = QHBoxLayout()
+            filter_row.addWidget(QLabel("Filter"))
+            self.search_filter = QComboBox()
+            self.search_filter.addItems(
+                ["All Sources", "Local Music", "YouTube", "Spotify", "SoundCloud"]
+            )
+            self.search_filter.currentTextChanged.connect(self._apply_search_filter)
+            filter_row.addWidget(self.search_filter)
+            filter_row.addStretch(1)
+            search_layout.addLayout(filter_row)
+
+            self.search_status = QLabel(
+                "Enable one or more sources on Search Sources to start online discovery."
+            )
+            self.search_status.setObjectName("muted")
+            self.search_status.setWordWrap(True)
+            search_layout.addWidget(self.search_status)
+            search_layout.addStretch(1)
+
+            results_panel = QWidget()
+            results_layout = QVBoxLayout(results_panel)
+            results_layout.setContentsMargins(0, 0, 0, 0)
+            results_layout.setSpacing(6)
+            results_panel.setMinimumHeight(140)
+            results_heading = QLabel("Search Results")
+            results_heading.setObjectName("sectionTitle")
+            results_layout.addWidget(results_heading)
+
+            self.search_results_table = QTableWidget(0, 4)
+            self.search_results_table.setHorizontalHeaderLabels(
+                ["Artist", "Track", "Duration", "Download"]
+            )
+            self.search_results_table.setSelectionBehavior(
+                QTableWidget.SelectionBehavior.SelectRows
+            )
+            self.search_results_table.setEditTriggers(
+                QTableWidget.EditTrigger.NoEditTriggers
+            )
+            self.search_results_table.verticalHeader().setVisible(False)
+            search_header = self.search_results_table.horizontalHeader()
+            search_header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+            search_header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+            search_header.setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
+            search_header.setSectionResizeMode(3, QHeaderView.ResizeMode.Fixed)
+            self.search_results_table.setColumnWidth(2, 78)
+            self.search_results_table.setColumnWidth(3, 112)
+            self.search_results_table.setSortingEnabled(True)
+            self.search_results_table.setSelectionMode(
+                QTableWidget.SelectionMode.ExtendedSelection
+            )
+            self.search_results_table.setContextMenuPolicy(
+                Qt.ContextMenuPolicy.CustomContextMenu
+            )
+            self.search_results_table.customContextMenuRequested.connect(
+                self._search_result_menu
+            )
+            self.search_results_table.cellDoubleClicked.connect(self._open_search_result)
+            results_layout.addWidget(self.search_results_table, 1)
+
+            search_splitter = QSplitter(Qt.Orientation.Vertical)
+            search_splitter.setChildrenCollapsible(False)
+            search_splitter.addWidget(search_panel)
+            search_splitter.addWidget(results_panel)
+            search_splitter.setStretchFactor(0, 3)
+            search_splitter.setStretchFactor(1, 2)
+            search_splitter.setSizes([280, 180])
+            layout.addWidget(search_splitter, 3)
+            self._refresh_search_history()
+
+            queue_heading = QLabel("Download Queue")
+            queue_heading.setObjectName("sectionTitle")
+            layout.addWidget(queue_heading)
+
             actions = QHBoxLayout()
             controls = (
                 ("Start Queue", "play", self._start_download_queue),
@@ -578,7 +596,7 @@ class MainWindow(QMainWindow):
             self.download_table.horizontalHeader().setSectionResizeMode(
                 QHeaderView.ResizeMode.Stretch
             )
-            layout.addWidget(self.download_table, 1)
+            layout.addWidget(self.download_table, 2)
             self._refresh_download_queue()
 
         elif name == "Search Sources":
@@ -851,11 +869,22 @@ class MainWindow(QMainWindow):
         self.player_art_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         row.addWidget(self.player_art_label)
 
-        self.player_track_label = QLabel("Nothing playing")
-        self.player_track_label.setObjectName("playerTrack")
-        self.player_track_label.setMinimumWidth(180)
-        self.player_track_label.setWordWrap(True)
-        row.addWidget(self.player_track_label, 2)
+        player_info = QWidget()
+        player_info_layout = QVBoxLayout(player_info)
+        player_info_layout.setContentsMargins(0, 0, 0, 0)
+        player_info_layout.setSpacing(1)
+        self.player_title_label = QLabel("Nothing playing")
+        self.player_title_label.setObjectName("playerTrack")
+        self.player_title_label.setMinimumWidth(180)
+        self.player_title_label.setWordWrap(True)
+        self.player_artist_label = QLabel("")
+        self.player_artist_label.setObjectName("muted")
+        self.player_album_label = QLabel("")
+        self.player_album_label.setObjectName("muted")
+        player_info_layout.addWidget(self.player_title_label)
+        player_info_layout.addWidget(self.player_artist_label)
+        player_info_layout.addWidget(self.player_album_label)
+        row.addWidget(player_info, 2)
 
         self.player_favorite_button = QPushButton()
         self._set_player_button_icon(
@@ -1059,22 +1088,35 @@ class MainWindow(QMainWindow):
         row = self.search_results_table.rowCount()
         self.search_results_table.insertRow(row)
         if isinstance(result, SearchResult):
-            values = [
-                result.title, result.artist, result.album,
-                self._format_duration(result.duration), result.source,
-            ]
+            artist = result.artist
+            title = result.title
+            duration = self._format_duration(result.duration)
             payload = result
+            can_download = bool(result.download_url)
         else:
-            values = [
-                result["title"], result["artist"], result["album"],
-                self._format_duration(result["duration"]), result["source"],
-            ]
+            artist = result.get("artist", "")
+            title = result.get("title", "")
+            duration = self._format_duration(result.get("duration"))
             payload = result
-        for column, value in enumerate(values):
-            item = QTableWidgetItem(str(value or ""))
-            if column == 0:
-                item.setData(Qt.ItemDataRole.UserRole, payload)
-            self.search_results_table.setItem(row, column, item)
+            can_download = False
+
+        artist_item = QTableWidgetItem(str(artist or ""))
+        artist_item.setData(Qt.ItemDataRole.UserRole, payload)
+        self.search_results_table.setItem(row, 0, artist_item)
+        self.search_results_table.setItem(row, 1, QTableWidgetItem(str(title or "")))
+        self.search_results_table.setItem(row, 2, QTableWidgetItem(str(duration or "")))
+
+        download_button = QPushButton("Download" if can_download else "Unavailable")
+        download_button.setEnabled(can_download)
+        if can_download:
+            download_button.clicked.connect(
+                lambda _checked=False, search_result=payload:
+                    self._enqueue_search_results([search_result])
+            )
+        elif isinstance(payload, dict) and payload.get("local_track"):
+            download_button.setText("Local")
+        self.search_results_table.setCellWidget(row, 3, download_button)
+
         self.search_results_table.setSortingEnabled(True)
         self._apply_search_filter(self.search_filter.currentText())
 
@@ -1104,8 +1146,16 @@ class MainWindow(QMainWindow):
         if not hasattr(self, "search_results_table"):
             return
         for row in range(self.search_results_table.rowCount()):
-            source_item = self.search_results_table.item(row, 4)
-            row_source = source_item.text() if source_item else ""
+            artist_item = self.search_results_table.item(row, 0)
+            payload = (
+                artist_item.data(Qt.ItemDataRole.UserRole) if artist_item else None
+            )
+            if isinstance(payload, SearchResult):
+                row_source = payload.source
+            elif isinstance(payload, dict):
+                row_source = payload.get("source", "")
+            else:
+                row_source = ""
             self.search_results_table.setRowHidden(
                 row, source != "All Sources" and row_source != source
             )
@@ -1134,11 +1184,47 @@ class MainWindow(QMainWindow):
             QDesktopServices.openUrl(QUrl(result.url))
 
     def _refresh_folders(self) -> None:
-        if not hasattr(self, "folder_list"):
+        folder_list = getattr(self, "folder_list", None)
+        if folder_list is None:
             return
-        self.folder_list.clear()
+        folder_list.clear()
         for folder in list_library_folders():
-            self.folder_list.addItem(folder)
+            folder_list.addItem(folder)
+
+    def _open_folder_manager(self) -> None:
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Manage Music Folders")
+        dialog.setMinimumSize(560, 380)
+        layout = QVBoxLayout(dialog)
+        description = QLabel(
+            "Registered folders are scanned recursively while Senna Music is running."
+        )
+        description.setObjectName("muted")
+        description.setWordWrap(True)
+        layout.addWidget(description)
+
+        self.folder_list = QListWidget(dialog)
+        self.folder_list.setObjectName("folderList")
+        layout.addWidget(self.folder_list, 1)
+
+        actions = QHBoxLayout()
+        add_button = QPushButton("Add Music Folder")
+        self._set_action_button_icon(add_button, "folder-plus")
+        add_button.clicked.connect(self._add_folder)
+        remove_button = QPushButton("Remove Selected Folder")
+        self._set_action_button_icon(remove_button, "folder-minus")
+        remove_button.clicked.connect(self._remove_folder)
+        actions.addWidget(add_button)
+        actions.addWidget(remove_button)
+        actions.addStretch(1)
+        layout.addLayout(actions)
+
+        close_button = QPushButton("Close")
+        close_button.clicked.connect(dialog.accept)
+        layout.addWidget(close_button, 0, Qt.AlignmentFlag.AlignRight)
+        self._refresh_folders()
+        dialog.exec()
+        self.folder_list = None
 
     def _refresh_tracks(self) -> None:
         if not hasattr(self, "track_table"):
@@ -1329,7 +1415,10 @@ class MainWindow(QMainWindow):
             self._start_scan()
 
     def _remove_folder(self) -> None:
-        item = self.folder_list.currentItem()
+        folder_list = getattr(self, "folder_list", None)
+        if folder_list is None:
+            return
+        item = folder_list.currentItem()
         if item is None:
             return
         folder = item.text()
@@ -1471,15 +1560,21 @@ class MainWindow(QMainWindow):
 
     def _update_player_display(self, track: dict | None) -> None:
         if track is None:
-            self.player_track_label.setText("Nothing playing")
+            self.player_title_label.setText("Nothing playing")
+            self.player_artist_label.clear()
+            self.player_album_label.clear()
             self.player_art_label.clear()
             self._set_player_button_icon(
                 self.player_favorite_button, "heart", "Add to Favorites", color="#9da3af"
             )
+            if self._expanded_player_dialog is not None:
+                self.expanded_track_label.setText("Nothing playing")
+                self.expanded_artist_label.clear()
+                self.expanded_album_label.clear()
             return
-        self.player_track_label.setText(
-            f"{track['title']}\\n{track['artist'] or 'Unknown artist'} · {track['album'] or 'Single'}"
-        )
+        self.player_title_label.setText(track["title"])
+        self.player_artist_label.setText(track["artist"] or "Unknown artist")
+        self.player_album_label.setText(track["album"] or "Single")
         artwork = read_cover_art(track["path"])
         pixmap = QPixmap()
         if artwork and pixmap.loadFromData(artwork):
@@ -1524,10 +1619,16 @@ class MainWindow(QMainWindow):
             self.expanded_art_label.setFixedSize(300, 300)
             self.expanded_art_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             left.addWidget(self.expanded_art_label, 0, Qt.AlignmentFlag.AlignHCenter)
-            self.expanded_title_label = QLabel("Nothing playing")
-            self.expanded_title_label.setObjectName("sectionTitle")
-            self.expanded_title_label.setWordWrap(True)
-            left.addWidget(self.expanded_title_label)
+            self.expanded_track_label = QLabel("Nothing playing")
+            self.expanded_track_label.setObjectName("sectionTitle")
+            self.expanded_track_label.setWordWrap(True)
+            self.expanded_artist_label = QLabel("")
+            self.expanded_artist_label.setObjectName("muted")
+            self.expanded_album_label = QLabel("")
+            self.expanded_album_label.setObjectName("muted")
+            left.addWidget(self.expanded_track_label)
+            left.addWidget(self.expanded_artist_label)
+            left.addWidget(self.expanded_album_label)
             controls = QHBoxLayout()
             previous = QPushButton("Previous")
             self._set_action_button_icon(previous, "skip-back")
@@ -1613,9 +1714,9 @@ class MainWindow(QMainWindow):
         self._expanded_player_dialog.activateWindow()
 
     def _update_expanded_track(self, track: dict) -> None:
-        self.expanded_title_label.setText(
-            f"{track['title']}\\n{track['artist'] or 'Unknown artist'}\\n{track['album'] or 'Single'}"
-        )
+        self.expanded_track_label.setText(track["title"])
+        self.expanded_artist_label.setText(track["artist"] or "Unknown artist")
+        self.expanded_album_label.setText(track["album"] or "Single")
         artwork = read_cover_art(track["path"])
         pixmap = QPixmap()
         if artwork and pixmap.loadFromData(artwork):
@@ -1842,7 +1943,7 @@ class MainWindow(QMainWindow):
                 self._update_player_display(track)
                 self._load_current_lyrics()
             else:
-                self.player_track_label.setText(Path(self._current_track_path).name)
+                self.player_title_label.setText(Path(self._current_track_path).name)
         self._refresh_expanded_queue()
 
 
